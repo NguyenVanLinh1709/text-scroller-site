@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Scroller — LED Text Scroller App</title>
+<meta name="description" content="Text Scroller: hiển thị chữ chạy LED, slideshow và teleprompter full-screen. Tải miễn phí trên Google Play.">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root {
+    --bg: #111111;
+    --surface: #1c1c1c;
+    --surface-high: #242424;
+    --border: #2e2e2e;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-muted: #7a7a7a;
+    --accent: #44aaff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  header {
+    padding: 64px 0 40px;
+    text-align: center;
+  }
+  .icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(68, 170, 255, 0.25);
+  }
+  h1 { font-size: 32px; margin: 20px 0 8px; }
+  .tagline { color: var(--text-secondary); font-size: 17px; margin: 0 0 28px; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    transition: opacity 0.15s ease;
+  }
+  .cta:hover { opacity: 0.85; }
+  section { padding: 32px 0; }
+  h2 { font-size: 22px; margin-bottom: 20px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .card .emoji { font-size: 26px; display: block; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    padding: 28px 0 48px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--text-secondary); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  footer .links { margin-bottom: 10px; }
+  footer .links a { margin: 0 10px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="icon" src="icon.png" alt="Text Scroller app icon">
+      <h1>Text Scroller</h1>
+      <p class="tagline">Hiển thị chữ chạy LED, trình chiếu &amp; teleprompter full-screen — trên chiếc điện thoại của bạn.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.text_scroller" target="_blank" rel="noopener">
+        ▶ Tải trên Google Play
+      </a>
+    </header>
+
+    <section>
+      <h2>3 chế độ trong một app</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="emoji">▶</span>
+          <h3>LED Scroller</h3>
+          <p>Chữ cuộn/tĩnh/zoom full-screen, 6 font chữ, màu gradient, hiệu ứng nhấp nháy/neon.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">⊞</span>
+          <h3>Slideshow</h3>
+          <p>Trình chiếu nhiều slide liên tiếp với hiệu ứng chuyển cảnh mượt mà.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">📜</span>
+          <h3>Teleprompter</h3>
+          <p>Cuộn kịch bản theo chiều dọc kèm đường dẫn đọc (reading guide).</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Điểm nổi bật</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>6 mẫu dựng sẵn</h3>
+          <p>Welcome, Taxi, Concert, Airport, News Ticker, Alert — dùng ngay không cần chỉnh.</p>
+        </div>
+        <div class="card">
+          <h3>Tùy biến đầy đủ</h3>
+          <p>Font, tốc độ, màu chữ/nền dạng gradient, ảnh nền, hiệu ứng chữ.</p>
+        </div>
+        <div class="card">
+          <h3>Lưu &amp; tái sử dụng</h3>
+          <p>Lưu cấu hình, lịch sử 20 lần gần nhất, hỗ trợ 7 ngôn ngữ.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="links">
+        <a href="privacy.html">Chính sách quyền riêng tư</a>
+        <a href="mailto:vanlinh.58th1@gmail.com">Liên hệ</a>
+      </div>
+      © 2026 Text Scroller
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chính sách quyền riêng tư — Text Scroller</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root {
+    --bg: #111111;
+    --surface: #1c1c1c;
+    --border: #2e2e2e;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --accent: #44aaff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .updated { color: var(--text-secondary); font-size: 13px; margin-bottom: 32px; }
+  h2 { font-size: 18px; margin-top: 32px; }
+  p, li { color: var(--text-secondary); font-size: 15px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+  .back { display: inline-block; margin-bottom: 24px; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Về trang chủ</a>
+    <h1>Chính sách quyền riêng tư</h1>
+    <p class="updated">Áp dụng cho ứng dụng <strong>Text Scroller</strong> (Android/iOS) · Cập nhật lần cuối: 18/08/2026</p>
+
+    <div class="card">
+      <p><strong>Tóm tắt:</strong> Text Scroller không yêu cầu đăng ký tài khoản và không thu thập nội dung bạn tạo (văn bản, ảnh nền, cấu hình) — toàn bộ được lưu <strong>cục bộ trên thiết bị</strong>. Ứng dụng có hiển thị quảng cáo (AdMob) và một tính năng gửi phản hồi tùy chọn, được mô tả chi tiết bên dưới.</p>
+    </div>
+
+    <h2>1. Dữ liệu do bạn tạo trong app</h2>
+    <p>Nội dung chữ chạy, slide, kịch bản teleprompter, cấu hình màu sắc/font, ảnh nền bạn chọn, lịch sử và cấu hình đã lưu — tất cả được lưu trong bộ nhớ cục bộ của thiết bị (AsyncStorage). Chúng tôi <strong>không</strong> gửi những dữ liệu này lên bất kỳ máy chủ nào và không thể truy cập chúng.</p>
+
+    <h2>2. Quảng cáo (Google AdMob)</h2>
+    <p>Ứng dụng sử dụng Google AdMob để hiển thị quảng cáo (bao gồm quảng cáo có thưởng để đổi lượt dùng). AdMob có thể thu thập định danh quảng cáo (Advertising ID), thông tin thiết bị và dữ liệu sử dụng để hiển thị và đo lường hiệu quả quảng cáo, có thể bao gồm quảng cáo theo sở thích cá nhân hóa tùy theo cài đặt của bạn. Dữ liệu này được xử lý theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a> và <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">chính sách dữ liệu người dùng của AdMob</a>. Trên các thiết bị có hỗ trợ, ứng dụng tuân thủ khung minh bạch theo dõi ứng dụng (App Tracking Transparency trên iOS) hoặc yêu cầu sự đồng ý về quảng cáo phù hợp với quy định GDPR/UMP nếu có.</p>
+
+    <h2>3. Gửi phản hồi / báo lỗi (tùy chọn)</h2>
+    <p>Nếu bạn chủ động dùng tính năng "Gửi phản hồi" trong app, nội dung bạn nhập sẽ được gửi tới một kênh Discord riêng của nhà phát triển để tiếp nhận và xử lý. Chúng tôi chỉ dùng thông tin này để cải thiện ứng dụng và không chia sẻ cho bên thứ ba nào khác.</p>
+
+    <h2>4. Quyền truy cập thiết bị</h2>
+    <p>Ứng dụng có thể yêu cầu quyền truy cập thư viện ảnh khi bạn chọn ảnh nền — ảnh được lưu và sử dụng hoàn toàn cục bộ trên thiết bị, không được tải lên máy chủ.</p>
+
+    <h2>5. Trẻ em</h2>
+    <p>Ứng dụng không hướng đến trẻ em dưới 13 tuổi và không cố ý thu thập thông tin cá nhân từ trẻ em.</p>
+
+    <h2>6. Thay đổi chính sách</h2>
+    <p>Chính sách này có thể được cập nhật theo thời gian. Phiên bản mới nhất luôn được đăng tại trang này.</p>
+
+    <h2>7. Liên hệ</h2>
+    <p>Nếu có câu hỏi về quyền riêng tư, vui lòng liên hệ: <a href="mailto:vanlinh.58th1@gmail.com">vanlinh.58th1@gmail.com</a></p>
+  </div>
+</body>
+</html>
