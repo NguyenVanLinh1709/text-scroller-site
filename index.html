@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Text Scroller — LED Text Scroller App</title>
-<meta name="description" content="Text Scroller: hiển thị chữ chạy LED, slideshow và teleprompter full-screen. Tải miễn phí trên Google Play.">
+<meta name="description" content="Text Scroller: bảng LED chạy chữ, trình chiếu slideshow và teleprompter full-screen trên điện thoại. Xem đầy đủ tính năng và hướng dẫn sử dụng. Tải miễn phí trên Google Play.">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
   :root {
@@ -18,6 +18,7 @@
     --accent: #44aaff;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -26,8 +27,39 @@
     line-height: 1.6;
   }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  /* ── Top nav ─────────────────────────────────────────── */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(17, 17, 17, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .navlinks {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 24px;
+  }
+  .navlinks a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .navlinks a:hover { color: var(--text-primary); background: var(--surface); }
+
   header {
-    padding: 64px 0 40px;
+    padding: 56px 0 36px;
     text-align: center;
   }
   .icon {
@@ -52,13 +84,20 @@
     transition: opacity 0.15s ease;
   }
   .cta:hover { opacity: 0.85; }
-  section { padding: 32px 0; }
-  h2 { font-size: 22px; margin-bottom: 20px; }
+  .cta-note { margin-top: 12px; color: var(--text-muted); font-size: 13px; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--border); }
+  section:first-of-type { border-top: none; }
+  .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 8px; }
+  h2 { font-size: 24px; margin: 0 0 8px; }
+  .section-desc { color: var(--text-secondary); font-size: 15px; margin: 0 0 24px; max-width: 620px; }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
   }
+  .grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -68,9 +107,93 @@
   .card .emoji { font-size: 26px; display: block; margin-bottom: 10px; }
   .card h3 { margin: 0 0 6px; font-size: 16px; }
   .card p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+  .card ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-secondary); font-size: 14px; }
+  .card li { margin-bottom: 4px; }
+
+  /* ── Templates ───────────────────────────────────────── */
+  .tpl-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+  .tpl-swatch {
+    padding: 22px 16px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .tpl-body { background: var(--surface); padding: 14px 16px 16px; }
+  .tpl-body h3 { margin: 0 0 4px; font-size: 15px; }
+  .tpl-body p { margin: 0; color: var(--text-secondary); font-size: 13px; }
+
+  /* ── Chips (fonts / directions / effects) ───────────────── */
+  .chip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .chip .sample { font-size: 20px; margin-bottom: 6px; display: block; }
+  .chip .label { font-size: 13px; font-weight: 700; display: block; margin-bottom: 3px; }
+  .chip .desc { font-size: 12.5px; color: var(--text-secondary); }
+
+  /* ── Guide steps ─────────────────────────────────────── */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 4px 0 22px 46px;
+    border-left: 2px solid var(--border);
+    margin-left: 17px;
+  }
+  .steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: -17px;
+    top: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps h3 { margin: 0 0 6px; font-size: 16px; }
+  .steps p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+
+  /* ── Gesture cheat-sheet ─────────────────────────────── */
+  .gesture-table { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .gesture-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .gesture-row .icon { font-size: 20px; line-height: 1.4; }
+  .gesture-row h4 { margin: 0 0 4px; font-size: 14.5px; }
+  .gesture-row p { margin: 0; color: var(--text-secondary); font-size: 13.5px; }
+
+  /* ── Play credits ────────────────────────────────────── */
+  .credit-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
+  .credit-stat { background: var(--surface-high); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+  .credit-stat .num { font-size: 22px; font-weight: 800; color: var(--accent); display: block; }
+  .credit-stat .lbl { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; display: block; }
+
+  /* ── FAQ ─────────────────────────────────────────────── */
+  .faq-item { padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-item dt { font-weight: 700; font-size: 15.5px; margin-bottom: 6px; }
+  .faq-item dd { margin: 0; color: var(--text-secondary); font-size: 14.5px; }
+
   footer {
     border-top: 1px solid var(--border);
-    margin-top: 40px;
+    margin-top: 8px;
     padding: 28px 0 48px;
     text-align: center;
     color: var(--text-muted);
@@ -83,59 +206,246 @@
 </style>
 </head>
 <body>
+  <nav class="topnav">
+    <div class="navlinks">
+      <a href="#modes">Chế độ</a>
+      <a href="#templates">Mẫu dựng sẵn</a>
+      <a href="#customize">Tùy biến</a>
+      <a href="#manage">Lưu &amp; quản lý</a>
+      <a href="#guide">Hướng dẫn dùng</a>
+      <a href="#credits">Lượt phát</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
   <div class="wrap">
     <header>
       <img class="icon" src="icon.png" alt="Text Scroller app icon">
       <h1>Text Scroller</h1>
-      <p class="tagline">Hiển thị chữ chạy LED, trình chiếu &amp; teleprompter full-screen — trên chiếc điện thoại của bạn.</p>
+      <p class="tagline">Biến điện thoại thành bảng LED chạy chữ, màn hình trình chiếu &amp; teleprompter full-screen — chỉnh trong vài giây, phát ngay lập tức.</p>
       <a class="cta" href="https://play.google.com/store/apps/details?id=com.text_scroller" target="_blank" rel="noopener">
         ▶ Tải trên Google Play
       </a>
+      <p class="cta-note">Miễn phí · Không cần đăng ký tài khoản · Dữ liệu lưu ngay trên máy</p>
     </header>
 
-    <section>
-      <h2>3 chế độ trong một app</h2>
+    <section id="modes">
+      <p class="eyebrow">3 chế độ trong một app</p>
+      <h2>Chọn đúng chế độ cho việc bạn cần làm</h2>
+      <p class="section-desc">Text Scroller gộp 3 công cụ hiển thị full-screen phổ biến nhất vào một app duy nhất — chuyển qua lại chỉ bằng một lần chạm.</p>
       <div class="grid">
         <div class="card">
           <span class="emoji">▶</span>
           <h3>LED Scroller</h3>
-          <p>Chữ cuộn/tĩnh/zoom full-screen, 6 font chữ, màu gradient, hiệu ứng nhấp nháy/neon.</p>
+          <p>Chữ chạy full-screen kiểu bảng LED — dùng cho biển tên taxi, đón khách, quảng cáo bàn, tin nhắn sự kiện.</p>
+          <ul>
+            <li>7 hướng: cuộn trái/phải/lên/xuống, tĩnh, phóng to, thu nhỏ</li>
+            <li>6 font chữ, màu &amp; nền tùy chỉnh, 5 hiệu ứng chữ</li>
+          </ul>
         </div>
         <div class="card">
           <span class="emoji">⊞</span>
           <h3>Slideshow</h3>
-          <p>Trình chiếu nhiều slide liên tiếp với hiệu ứng chuyển cảnh mượt mà.</p>
+          <p>Trình chiếu nhiều slide nối tiếp, tự chuyển cảnh mượt — mỗi slide có màu, font, ảnh nền riêng.</p>
+          <ul>
+            <li>Chỉnh thời lượng hiển thị cho từng slide</li>
+            <li>Lưu thành bộ slideshow để dùng lại</li>
+          </ul>
         </div>
         <div class="card">
           <span class="emoji">📜</span>
           <h3>Teleprompter</h3>
-          <p>Cuộn kịch bản theo chiều dọc kèm đường dẫn đọc (reading guide).</p>
+          <p>Cuộn kịch bản theo chiều dọc để đọc trước ống kính, tốc độ tùy chỉnh theo tốc độ đọc của bạn.</p>
+          <ul>
+            <li>Chạm để tạm dừng ngay khi cần</li>
+            <li>Lưu nhiều kịch bản, dùng lại bất cứ lúc nào</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Điểm nổi bật</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>6 mẫu dựng sẵn</h3>
-          <p>Welcome, Taxi, Concert, Airport, News Ticker, Alert — dùng ngay không cần chỉnh.</p>
+    <section id="templates">
+      <p class="eyebrow">Bắt đầu nhanh</p>
+      <h2>6 mẫu dựng sẵn, dùng ngay không cần chỉnh</h2>
+      <p class="section-desc">Mỗi mẫu đã set sẵn font, màu, tốc độ phù hợp với một tình huống cụ thể — chọn là chạy, hoặc chỉnh lại tùy thích.</p>
+      <div class="grid cols-2">
+        <div class="tpl-card">
+          <div class="tpl-swatch" style="background:#1a0033;color:#FFD700;">👋 Welcome</div>
+          <div class="tpl-body"><h3>Chào mừng khách</h3><p>Font Neo mảnh, chữ vàng trên nền tím đậm, tốc độ vừa — hợp cho quầy lễ tân, sự kiện.</p></div>
         </div>
-        <div class="card">
-          <h3>Tùy biến đầy đủ</h3>
-          <p>Font, tốc độ, màu chữ/nền dạng gradient, ảnh nền, hiệu ứng chữ.</p>
+        <div class="tpl-card">
+          <div class="tpl-swatch" style="background:#FFD700;color:#111111;">🚕 Taxi</div>
+          <div class="tpl-body"><h3>Biển taxi / xe dịch vụ</h3><p>Chữ đậm cỡ lớn, đen trên vàng, dễ đọc từ xa — đặt lên táp-lô xe.</p></div>
         </div>
-        <div class="card">
-          <h3>Lưu &amp; tái sử dụng</h3>
-          <p>Lưu cấu hình, lịch sử 20 lần gần nhất, hỗ trợ 7 ngôn ngữ.</p>
+        <div class="tpl-card">
+          <div class="tpl-swatch" style="background:#000000;color:#FF00FF;">🎸 Concert</div>
+          <div class="tpl-body"><h3>Sự kiện âm nhạc</h3><p>Font Neo với chữ gradient hồng neon → xanh cyan, tốc độ nhanh, nổi bật trong ánh sáng sân khấu.</p></div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-swatch" style="background:#FFFFFF;color:#000000;">✈️ Airport Pickup</div>
+          <div class="tpl-body"><h3>Đón khách sân bay</h3><p>Chữ đậm cỡ rất lớn, đen trên trắng, tương phản cao — chỉ cần đổi thành tên khách.</p></div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-swatch" style="background:#CC0000;color:#FFFFFF;">📰 News Ticker</div>
+          <div class="tpl-body"><h3>Bảng tin chạy chữ</h3><p>Trắng trên đỏ, tốc độ rất nhanh — kiểu bảng tin nóng trên truyền hình.</p></div>
+        </div>
+        <div class="tpl-card">
+          <div class="tpl-swatch" style="background:#FF6600;color:#FFFFFF;">🚨 Alert</div>
+          <div class="tpl-body"><h3>Thông báo khẩn</h3><p>Trắng trên cam, kèm hiệu ứng nhấp nháy — thu hút chú ý ngay lập tức.</p></div>
         </div>
       </div>
+    </section>
+
+    <section id="customize">
+      <p class="eyebrow">Tùy biến không giới hạn</p>
+      <h2>Chỉnh mọi chi tiết theo ý bạn</h2>
+      <p class="section-desc">Mọi thay đổi hiện realtime trong khung xem trước ngay tại màn hình chỉnh sửa, trước khi bấm Play.</p>
+
+      <h3 style="font-size:15px;margin:0 0 12px;color:var(--text-secondary);">6 font chữ</h3>
+      <div class="chip-grid" style="margin-bottom:24px;">
+        <div class="chip"><span class="sample" style="font-weight:900;">Aa</span><span class="label">Bold</span><span class="desc">Đậm, dễ đọc từ xa</span></div>
+        <div class="chip"><span class="sample" style="font-weight:200;">Aa</span><span class="label">Neo</span><span class="desc">Mảnh, có hiệu ứng phát sáng neon</span></div>
+        <div class="chip"><span class="sample" style="font-style:italic;">Aa</span><span class="label">Italic</span><span class="desc">Chữ nghiêng</span></div>
+        <div class="chip"><span class="sample" style="font-family:serif;">Aa</span><span class="label">Serif</span><span class="desc">Có chân, trang trọng</span></div>
+        <div class="chip"><span class="sample" style="font-family:monospace;font-weight:bold;">Aa</span><span class="label">Mono</span><span class="desc">Đều nét, kiểu bảng điện tử</span></div>
+        <div class="chip"><span class="sample" style="font-weight:600;">Aa</span><span class="label">Rounded</span><span class="desc">Bo tròn, mềm mại</span></div>
+      </div>
+
+      <h3 style="font-size:15px;margin:0 0 12px;color:var(--text-secondary);">Màu chữ &amp; màu nền</h3>
+      <div class="grid" style="margin-bottom:24px;">
+        <div class="card"><h3>Màu đặc</h3><p>Chọn qua thanh trượt Hue, Saturation, Brightness hoặc nhập trực tiếp mã HEX / RGB / HSL.</p></div>
+        <div class="card"><h3>Gradient 2 màu</h3><p>Chọn 2 màu chuyển sắc và góc xoay 0–355° — áp dụng được cho cả chữ lẫn nền.</p></div>
+        <div class="card"><h3>Ảnh nền</h3><p>Chọn một ảnh từ thư viện làm nền thay cho màu/gradient, xóa dễ dàng ngay trong cùng bảng chọn màu.</p></div>
+      </div>
+
+      <h3 style="font-size:15px;margin:0 0 12px;color:var(--text-secondary);">5 hiệu ứng chữ (kết hợp được với mọi hướng cuộn)</h3>
+      <div class="chip-grid" style="margin-bottom:24px;">
+        <div class="chip"><span class="label">Nhấp nháy</span><span class="desc">Ẩn/hiện đều đặn</span></div>
+        <div class="chip"><span class="label">Mờ dần</span><span class="desc">Độ mờ lên xuống nhẹ nhàng</span></div>
+        <div class="chip"><span class="label">Nhịp đập</span><span class="desc">Co giãn theo nhịp</span></div>
+        <div class="chip"><span class="label">Sóng</span><span class="desc">Nhấp nhô lên xuống</span></div>
+        <div class="chip"><span class="label">Neon</span><span class="desc">Chớp tắt ngẫu nhiên như đèn neon</span></div>
+      </div>
+
+      <h3 style="font-size:15px;margin:0 0 12px;color:var(--text-secondary);">7 hướng hiển thị</h3>
+      <div class="chip-grid">
+        <div class="chip"><span class="sample">←</span><span class="label">Trái</span></div>
+        <div class="chip"><span class="sample">→</span><span class="label">Phải</span></div>
+        <div class="chip"><span class="sample">↑</span><span class="label">Lên</span></div>
+        <div class="chip"><span class="sample">↓</span><span class="label">Xuống</span></div>
+        <div class="chip"><span class="sample">⬜</span><span class="label">Tĩnh</span><span class="desc">Đứng yên giữa màn hình</span></div>
+        <div class="chip"><span class="sample">⊕</span><span class="label">Phóng to</span><span class="desc">Chữ lớn dần liên tục</span></div>
+        <div class="chip"><span class="sample">⊖</span><span class="label">Thu nhỏ</span><span class="desc">Chữ nhỏ dần liên tục</span></div>
+      </div>
+      <p class="section-desc" style="margin-top:16px;">Ngoài ra bạn chỉnh được cỡ chữ, tốc độ cuộn (px/giây) và khoảng cách giữa các lần lặp bằng thanh trượt.</p>
+    </section>
+
+    <section id="manage">
+      <p class="eyebrow">Lưu &amp; quản lý</p>
+      <h2>Tạo một lần, dùng lại bất cứ khi nào</h2>
+      <div class="grid">
+        <div class="card"><h3>Cấu hình đã lưu</h3><p>Lưu không giới hạn cấu hình LED Scroller kèm tên riêng — đổi tên, ghi đè hoặc xóa bất cứ lúc nào.</p></div>
+        <div class="card"><h3>Lịch sử 10 lần gần nhất</h3><p>Mỗi lần bấm Play đều được ghi lại — mở lại nhanh mà không cần lưu thủ công.</p></div>
+        <div class="card"><h3>Slideshow đã lưu</h3><p>Lưu tối đa 5 bộ slideshow hoàn chỉnh, nạp lại toàn bộ slide chỉ với một lần chạm.</p></div>
+        <div class="card"><h3>Kịch bản đã lưu</h3><p>Lưu tối đa 5 kịch bản Teleprompter để dùng lại cho các buổi quay/đọc khác nhau.</p></div>
+      </div>
+    </section>
+
+    <section id="personalize">
+      <p class="eyebrow">Cá nhân hóa app</p>
+      <h2>Giao diện theo ý bạn</h2>
+      <div class="grid">
+        <div class="card"><h3>Sáng / Tối</h3><p>Chuyển đổi giao diện sáng — tối, được ghi nhớ cho lần mở app sau.</p></div>
+        <div class="card"><h3>7 ngôn ngữ</h3><p>Tiếng Việt, English, 中文, Español, العربية, हिन्दी, Français — đổi ngay trong app, không cần khởi động lại.</p></div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <p class="eyebrow">Hướng dẫn sử dụng</p>
+      <h2>Chỉ mất 4 bước để lên hình</h2>
+      <ol class="steps">
+        <li>
+          <h3>Chọn chế độ</h3>
+          <p>Mở app và chọn một trong ba chế độ: LED Scroller, Slideshow hoặc Teleprompter từ màn hình chọn chế độ ở đầu trang.</p>
+        </li>
+        <li>
+          <h3>Soạn nội dung</h3>
+          <p>Nhập chữ (hoặc kịch bản/slide), chỉnh font, màu, tốc độ, hiệu ứng... Có thể bắt đầu nhanh từ một trong 6 mẫu dựng sẵn. Mọi thay đổi hiện ngay trong khung xem trước.</p>
+        </li>
+        <li>
+          <h3>Bấm PLAY</h3>
+          <p>App chuyển sang chế độ toàn màn hình, tự giữ sáng màn hình trong lúc trình chiếu. Với một số chế độ cuộn ngang, hãy xoay điện thoại sang ngang khi được nhắc.</p>
+        </li>
+        <li>
+          <h3>Điều khiển khi đang chiếu</h3>
+          <p>Thao tác chạm khác nhau tùy theo chế độ — xem chi tiết bên dưới.</p>
+        </li>
+      </ol>
+
+      <div class="gesture-table">
+        <div class="gesture-row">
+          <span class="icon">▶</span>
+          <div><h4>LED Scroller</h4><p>Chạm bất kỳ đâu trên màn hình để thoát.</p></div>
+        </div>
+        <div class="gesture-row">
+          <span class="icon">⊞</span>
+          <div><h4>Slideshow</h4><p>Chạm nửa trái để về slide trước, nửa phải để sang slide kế tiếp. Giữ chạm để thoát.</p></div>
+        </div>
+        <div class="gesture-row">
+          <span class="icon">📜</span>
+          <div><h4>Teleprompter</h4><p>Chạm một lần để tạm dừng/tiếp tục cuộn. Giữ chạm để thoát.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="credits">
+      <p class="eyebrow">Lượt phát</p>
+      <h2>Dùng miễn phí, xem quảng cáo khi cần thêm lượt</h2>
+      <p class="section-desc">Mỗi lần bấm PLAY dùng 1 lượt phát. Bạn luôn có sẵn lượt miễn phí tự hồi phục theo thời gian; hết lượt thì xem một quảng cáo ngắn để nhận thêm ngay lập tức — hoàn toàn tùy chọn, không bắt buộc.</p>
+      <div class="credit-stats">
+        <div class="credit-stat"><span class="num">3</span><span class="lbl">lượt miễn phí sẵn có</span></div>
+        <div class="credit-stat"><span class="num">30 phút</span><span class="lbl">hồi thêm 1 lượt (tối đa 3)</span></div>
+        <div class="credit-stat"><span class="num">+1</span><span class="lbl">lượt mỗi lần xem quảng cáo</span></div>
+        <div class="credit-stat"><span class="num">24 giờ</span><span class="lbl">hiệu lực của lượt xem quảng cáo</span></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <p class="eyebrow">Câu hỏi thường gặp</p>
+      <h2>FAQ</h2>
+      <dl>
+        <div class="faq-item">
+          <dt>Text Scroller có miễn phí không?</dt>
+          <dd>Có. Tải và sử dụng toàn bộ tính năng hoàn toàn miễn phí. App chỉ hiển thị quảng cáo tùy chọn khi bạn chủ động xem để nhận thêm lượt phát.</dd>
+        </div>
+        <div class="faq-item">
+          <dt>Có cần kết nối internet không?</dt>
+          <dd>Không. Soạn, chỉnh, lưu và trình chiếu nội dung đều hoạt động hoàn toàn offline. Internet chỉ cần khi bạn xem quảng cáo để nhận thêm lượt phát.</dd>
+        </div>
+        <div class="faq-item">
+          <dt>Nội dung tôi nhập có được gửi lên máy chủ nào không?</dt>
+          <dd>Không. Toàn bộ văn bản, cấu hình màu/font, ảnh nền, lịch sử và các mục đã lưu chỉ lưu cục bộ trên chính thiết bị của bạn. Xem chi tiết tại <a href="privacy.html">Chính sách quyền riêng tư</a>.</dd>
+        </div>
+        <div class="faq-item">
+          <dt>App hỗ trợ những ngôn ngữ nào?</dt>
+          <dd>7 ngôn ngữ: Tiếng Việt, English, 中文, Español, العربية, हिन्दी, Français — chuyển đổi ngay trong app.</dd>
+        </div>
+        <div class="faq-item">
+          <dt>Có bản iOS không?</dt>
+          <dd>Hiện tại Text Scroller có trên Google Play dành cho Android.</dd>
+        </div>
+        <div class="faq-item">
+          <dt>Tôi gặp lỗi hoặc muốn góp ý thì làm sao?</dt>
+          <dd>Dùng mục gửi phản hồi/báo lỗi ngay trong app để gửi trực tiếp cho nhà phát triển, hoặc liên hệ qua <a href="mailto:vanlinh.58th1@gmail.com">vanlinh.58th1@gmail.com</a>.</dd>
+        </div>
+      </dl>
     </section>
 
     <footer>
       <div class="links">
         <a href="privacy.html">Chính sách quyền riêng tư</a>
         <a href="mailto:vanlinh.58th1@gmail.com">Liên hệ</a>
+        <a href="https://play.google.com/store/apps/details?id=com.text_scroller" target="_blank" rel="noopener">Google Play</a>
       </div>
       © 2026 Text Scroller
     </footer>
