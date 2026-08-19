@@ -17,6 +17,28 @@
     --text-muted: #7a7a7a;
     --accent: #44aaff;
   }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-high: #e5e5ea;
+      --border: #d1d1d6;
+      --text-primary: #1a1a1a;
+      --text-secondary: #3a3a3a;
+      --text-muted: #6e6e73;
+      --accent: #007aff;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f2f2f7;
+    --surface: #ffffff;
+    --surface-high: #e5e5ea;
+    --border: #d1d1d6;
+    --text-primary: #1a1a1a;
+    --text-secondary: #3a3a3a;
+    --text-muted: #6e6e73;
+    --accent: #007aff;
+  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
@@ -25,6 +47,7 @@
     background: var(--bg);
     color: var(--text-primary);
     line-height: 1.6;
+    transition: background 0.2s ease, color 0.2s ease;
   }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
   a { color: inherit; }
@@ -34,29 +57,67 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(17, 17, 17, 0.9);
+    background: rgba(17, 17, 17, 0.88);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
-  .navlinks {
-    display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 12px 24px;
+  :root[data-theme="light"] .topnav { background: rgba(242, 242, 247, 0.88); }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) .topnav { background: rgba(242, 242, 247, 0.88); }
   }
+  .navbar {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .navlinks { display: flex; gap: 2px; flex-wrap: wrap; }
   .navlinks a {
     text-decoration: none;
     color: var(--text-secondary);
     font-size: 13px;
     font-weight: 600;
-    padding: 8px 12px;
+    padding: 8px 10px;
     border-radius: 8px;
     white-space: nowrap;
     transition: color 0.15s ease, background 0.15s ease;
   }
   .navlinks a:hover { color: var(--text-primary); background: var(--surface); }
+  .navcontrols { display: flex; align-items: center; gap: 8px; }
+  .langswitch { display: flex; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+  .langbtn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .langbtn.active { background: var(--accent); color: #ffffff; }
+  .themebtn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
 
   header {
     padding: 56px 0 36px;
@@ -91,6 +152,7 @@
   .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 8px; }
   h2 { font-size: 24px; margin: 0 0 8px; }
   .section-desc { color: var(--text-secondary); font-size: 15px; margin: 0 0 24px; max-width: 620px; }
+  .subheading { font-size: 15px; margin: 0 0 12px; color: var(--text-secondary); font-weight: 600; }
 
   .grid {
     display: grid;
@@ -109,6 +171,7 @@
   .card p { margin: 0; color: var(--text-secondary); font-size: 14px; }
   .card ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-secondary); font-size: 14px; }
   .card li { margin-bottom: 4px; }
+  .card a, .faq-item dd a { color: var(--accent); text-decoration: underline; }
 
   /* ── Templates ───────────────────────────────────────── */
   .tpl-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
@@ -203,18 +266,42 @@
   footer a:hover { color: var(--accent); }
   footer .links { margin-bottom: 10px; }
   footer .links a { margin: 0 10px; }
+
+  @media (max-width: 520px) {
+    .navbar { padding: 8px 16px; }
+    .navlinks a { font-size: 12px; padding: 7px 8px; }
+    .wrap { padding: 0 16px; }
+    header { padding: 40px 0 28px; }
+    .icon { width: 76px; height: 76px; }
+    h1 { font-size: 26px; }
+    .tagline { font-size: 15px; }
+    .cta { padding: 12px 22px; font-size: 15px; }
+    section { padding: 30px 0; }
+    h2 { font-size: 20px; }
+    .credit-stat .num { font-size: 18px; }
+  }
 </style>
 </head>
 <body>
   <nav class="topnav">
-    <div class="navlinks">
-      <a href="#modes">Chế độ</a>
-      <a href="#templates">Mẫu dựng sẵn</a>
-      <a href="#customize">Tùy biến</a>
-      <a href="#manage">Lưu &amp; quản lý</a>
-      <a href="#guide">Hướng dẫn dùng</a>
-      <a href="#credits">Lượt phát</a>
-      <a href="#faq">FAQ</a>
+    <div class="navbar">
+      <div class="navlinks">
+        <a href="#modes" data-i18n="nav.modes">Chế độ</a>
+        <a href="#templates" data-i18n="nav.templates">Mẫu dựng sẵn</a>
+        <a href="#customize" data-i18n="nav.customize">Tùy biến</a>
+        <a href="#manage" data-i18n="nav.manage">Lưu &amp; quản lý</a>
+        <a href="#guide" data-i18n="nav.guide">Hướng dẫn dùng</a>
+        <a href="#credits" data-i18n="nav.credits">Lượt phát</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </div>
+      <div class="navcontrols">
+        <div class="langswitch" role="group" aria-label="Language">
+          <button type="button" class="langbtn" data-lang="vi">VI</button>
+          <button type="button" class="langbtn" data-lang="en">EN</button>
+          <button type="button" class="langbtn" data-lang="zh">中</button>
+        </div>
+        <button type="button" class="themebtn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      </div>
     </div>
   </nav>
 
@@ -222,233 +309,505 @@
     <header>
       <img class="icon" src="icon.png" alt="Text Scroller app icon">
       <h1>Text Scroller</h1>
-      <p class="tagline">Biến điện thoại thành bảng LED chạy chữ, màn hình trình chiếu &amp; teleprompter full-screen — chỉnh trong vài giây, phát ngay lập tức.</p>
-      <a class="cta" href="https://play.google.com/store/apps/details?id=com.text_scroller" target="_blank" rel="noopener">
+      <p class="tagline" data-i18n="header.tagline">Biến điện thoại thành bảng LED chạy chữ, màn hình trình chiếu &amp; teleprompter full-screen — chỉnh trong vài giây, phát ngay lập tức.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.text_scroller" target="_blank" rel="noopener" data-i18n="header.cta">
         ▶ Tải trên Google Play
       </a>
-      <p class="cta-note">Miễn phí · Không cần đăng ký tài khoản · Dữ liệu lưu ngay trên máy</p>
+      <p class="cta-note" data-i18n="header.ctaNote">Miễn phí · Không cần đăng ký tài khoản · Dữ liệu lưu ngay trên máy</p>
     </header>
 
     <section id="modes">
-      <p class="eyebrow">3 chế độ trong một app</p>
-      <h2>Chọn đúng chế độ cho việc bạn cần làm</h2>
-      <p class="section-desc">Text Scroller gộp 3 công cụ hiển thị full-screen phổ biến nhất vào một app duy nhất — chuyển qua lại chỉ bằng một lần chạm.</p>
+      <p class="eyebrow" data-i18n="modes.eyebrow">3 chế độ trong một app</p>
+      <h2 data-i18n="modes.h2">Chọn đúng chế độ cho việc bạn cần làm</h2>
+      <p class="section-desc" data-i18n="modes.desc">Text Scroller gộp 3 công cụ hiển thị full-screen phổ biến nhất vào một app duy nhất — chuyển qua lại chỉ bằng một lần chạm.</p>
       <div class="grid">
         <div class="card">
           <span class="emoji">▶</span>
-          <h3>LED Scroller</h3>
-          <p>Chữ chạy full-screen kiểu bảng LED — dùng cho biển tên taxi, đón khách, quảng cáo bàn, tin nhắn sự kiện.</p>
+          <h3 data-i18n="modes.card1.title">LED Scroller</h3>
+          <p data-i18n="modes.card1.p">Chữ chạy full-screen kiểu bảng LED — dùng cho biển tên taxi, đón khách, quảng cáo bàn, tin nhắn sự kiện.</p>
           <ul>
-            <li>7 hướng: cuộn trái/phải/lên/xuống, tĩnh, phóng to, thu nhỏ</li>
-            <li>6 font chữ, màu &amp; nền tùy chỉnh, 5 hiệu ứng chữ</li>
+            <li data-i18n="modes.card1.li1">7 hướng: cuộn trái/phải/lên/xuống, tĩnh, phóng to, thu nhỏ</li>
+            <li data-i18n="modes.card1.li2">6 font chữ, màu &amp; nền tùy chỉnh, 5 hiệu ứng chữ</li>
           </ul>
         </div>
         <div class="card">
           <span class="emoji">⊞</span>
-          <h3>Slideshow</h3>
-          <p>Trình chiếu nhiều slide nối tiếp, tự chuyển cảnh mượt — mỗi slide có màu, font, ảnh nền riêng.</p>
+          <h3 data-i18n="modes.card2.title">Slideshow</h3>
+          <p data-i18n="modes.card2.p">Trình chiếu nhiều slide nối tiếp, tự chuyển cảnh mượt — mỗi slide có màu, font, ảnh nền riêng.</p>
           <ul>
-            <li>Chỉnh thời lượng hiển thị cho từng slide</li>
-            <li>Lưu thành bộ slideshow để dùng lại</li>
+            <li data-i18n="modes.card2.li1">Chỉnh thời lượng hiển thị cho từng slide</li>
+            <li data-i18n="modes.card2.li2">Lưu thành bộ slideshow để dùng lại</li>
           </ul>
         </div>
         <div class="card">
           <span class="emoji">📜</span>
-          <h3>Teleprompter</h3>
-          <p>Cuộn kịch bản theo chiều dọc để đọc trước ống kính, tốc độ tùy chỉnh theo tốc độ đọc của bạn.</p>
+          <h3 data-i18n="modes.card3.title">Teleprompter</h3>
+          <p data-i18n="modes.card3.p">Cuộn kịch bản theo chiều dọc để đọc trước ống kính, tốc độ tùy chỉnh theo tốc độ đọc của bạn.</p>
           <ul>
-            <li>Chạm để tạm dừng ngay khi cần</li>
-            <li>Lưu nhiều kịch bản, dùng lại bất cứ lúc nào</li>
+            <li data-i18n="modes.card3.li1">Chạm để tạm dừng ngay khi cần</li>
+            <li data-i18n="modes.card3.li2">Lưu nhiều kịch bản, dùng lại bất cứ lúc nào</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section id="templates">
-      <p class="eyebrow">Bắt đầu nhanh</p>
-      <h2>6 mẫu dựng sẵn, dùng ngay không cần chỉnh</h2>
-      <p class="section-desc">Mỗi mẫu đã set sẵn font, màu, tốc độ phù hợp với một tình huống cụ thể — chọn là chạy, hoặc chỉnh lại tùy thích.</p>
+      <p class="eyebrow" data-i18n="templates.eyebrow">Bắt đầu nhanh</p>
+      <h2 data-i18n="templates.h2">6 mẫu dựng sẵn, dùng ngay không cần chỉnh</h2>
+      <p class="section-desc" data-i18n="templates.desc">Mỗi mẫu đã set sẵn font, màu, tốc độ phù hợp với một tình huống cụ thể — chọn là chạy, hoặc chỉnh lại tùy thích.</p>
       <div class="grid cols-2">
         <div class="tpl-card">
           <div class="tpl-swatch" style="background:#1a0033;color:#FFD700;">👋 Welcome</div>
-          <div class="tpl-body"><h3>Chào mừng khách</h3><p>Font Neo mảnh, chữ vàng trên nền tím đậm, tốc độ vừa — hợp cho quầy lễ tân, sự kiện.</p></div>
+          <div class="tpl-body"><h3 data-i18n="tpl1.h3">Chào mừng khách</h3><p data-i18n="tpl1.p">Font Neo mảnh, chữ vàng trên nền tím đậm, tốc độ vừa — hợp cho quầy lễ tân, sự kiện.</p></div>
         </div>
         <div class="tpl-card">
           <div class="tpl-swatch" style="background:#FFD700;color:#111111;">🚕 Taxi</div>
-          <div class="tpl-body"><h3>Biển taxi / xe dịch vụ</h3><p>Chữ đậm cỡ lớn, đen trên vàng, dễ đọc từ xa — đặt lên táp-lô xe.</p></div>
+          <div class="tpl-body"><h3 data-i18n="tpl2.h3">Biển taxi / xe dịch vụ</h3><p data-i18n="tpl2.p">Chữ đậm cỡ lớn, đen trên vàng, dễ đọc từ xa — đặt lên táp-lô xe.</p></div>
         </div>
         <div class="tpl-card">
           <div class="tpl-swatch" style="background:#000000;color:#FF00FF;">🎸 Concert</div>
-          <div class="tpl-body"><h3>Sự kiện âm nhạc</h3><p>Font Neo với chữ gradient hồng neon → xanh cyan, tốc độ nhanh, nổi bật trong ánh sáng sân khấu.</p></div>
+          <div class="tpl-body"><h3 data-i18n="tpl3.h3">Sự kiện âm nhạc</h3><p data-i18n="tpl3.p">Font Neo với chữ gradient hồng neon → xanh cyan, tốc độ nhanh, nổi bật trong ánh sáng sân khấu.</p></div>
         </div>
         <div class="tpl-card">
           <div class="tpl-swatch" style="background:#FFFFFF;color:#000000;">✈️ Airport Pickup</div>
-          <div class="tpl-body"><h3>Đón khách sân bay</h3><p>Chữ đậm cỡ rất lớn, đen trên trắng, tương phản cao — chỉ cần đổi thành tên khách.</p></div>
+          <div class="tpl-body"><h3 data-i18n="tpl4.h3">Đón khách sân bay</h3><p data-i18n="tpl4.p">Chữ đậm cỡ rất lớn, đen trên trắng, tương phản cao — chỉ cần đổi thành tên khách.</p></div>
         </div>
         <div class="tpl-card">
           <div class="tpl-swatch" style="background:#CC0000;color:#FFFFFF;">📰 News Ticker</div>
-          <div class="tpl-body"><h3>Bảng tin chạy chữ</h3><p>Trắng trên đỏ, tốc độ rất nhanh — kiểu bảng tin nóng trên truyền hình.</p></div>
+          <div class="tpl-body"><h3 data-i18n="tpl5.h3">Bảng tin chạy chữ</h3><p data-i18n="tpl5.p">Trắng trên đỏ, tốc độ rất nhanh — kiểu bảng tin nóng trên truyền hình.</p></div>
         </div>
         <div class="tpl-card">
           <div class="tpl-swatch" style="background:#FF6600;color:#FFFFFF;">🚨 Alert</div>
-          <div class="tpl-body"><h3>Thông báo khẩn</h3><p>Trắng trên cam, kèm hiệu ứng nhấp nháy — thu hút chú ý ngay lập tức.</p></div>
+          <div class="tpl-body"><h3 data-i18n="tpl6.h3">Thông báo khẩn</h3><p data-i18n="tpl6.p">Trắng trên cam, kèm hiệu ứng nhấp nháy — thu hút chú ý ngay lập tức.</p></div>
         </div>
       </div>
     </section>
 
     <section id="customize">
-      <p class="eyebrow">Tùy biến không giới hạn</p>
-      <h2>Chỉnh mọi chi tiết theo ý bạn</h2>
-      <p class="section-desc">Mọi thay đổi hiện realtime trong khung xem trước ngay tại màn hình chỉnh sửa, trước khi bấm Play.</p>
+      <p class="eyebrow" data-i18n="customize.eyebrow">Tùy biến không giới hạn</p>
+      <h2 data-i18n="customize.h2">Chỉnh mọi chi tiết theo ý bạn</h2>
+      <p class="section-desc" data-i18n="customize.desc">Mọi thay đổi hiện realtime trong khung xem trước ngay tại màn hình chỉnh sửa, trước khi bấm Play.</p>
 
-      <h3 style="font-size:15px;margin:0 0 12px;color:var(--text-secondary);">6 font chữ</h3>
+      <h3 class="subheading" data-i18n="customize.fontsHeading">6 font chữ</h3>
       <div class="chip-grid" style="margin-bottom:24px;">
-        <div class="chip"><span class="sample" style="font-weight:900;">Aa</span><span class="label">Bold</span><span class="desc">Đậm, dễ đọc từ xa</span></div>
-        <div class="chip"><span class="sample" style="font-weight:200;">Aa</span><span class="label">Neo</span><span class="desc">Mảnh, có hiệu ứng phát sáng neon</span></div>
-        <div class="chip"><span class="sample" style="font-style:italic;">Aa</span><span class="label">Italic</span><span class="desc">Chữ nghiêng</span></div>
-        <div class="chip"><span class="sample" style="font-family:serif;">Aa</span><span class="label">Serif</span><span class="desc">Có chân, trang trọng</span></div>
-        <div class="chip"><span class="sample" style="font-family:monospace;font-weight:bold;">Aa</span><span class="label">Mono</span><span class="desc">Đều nét, kiểu bảng điện tử</span></div>
-        <div class="chip"><span class="sample" style="font-weight:600;">Aa</span><span class="label">Rounded</span><span class="desc">Bo tròn, mềm mại</span></div>
+        <div class="chip"><span class="sample" style="font-weight:900;">Aa</span><span class="label">Bold</span><span class="desc" data-i18n="font1.desc">Đậm, dễ đọc từ xa</span></div>
+        <div class="chip"><span class="sample" style="font-weight:200;">Aa</span><span class="label">Neo</span><span class="desc" data-i18n="font2.desc">Mảnh, có hiệu ứng phát sáng neon</span></div>
+        <div class="chip"><span class="sample" style="font-style:italic;">Aa</span><span class="label">Italic</span><span class="desc" data-i18n="font3.desc">Chữ nghiêng</span></div>
+        <div class="chip"><span class="sample" style="font-family:serif;">Aa</span><span class="label">Serif</span><span class="desc" data-i18n="font4.desc">Có chân, trang trọng</span></div>
+        <div class="chip"><span class="sample" style="font-family:monospace;font-weight:bold;">Aa</span><span class="label">Mono</span><span class="desc" data-i18n="font5.desc">Đều nét, kiểu bảng điện tử</span></div>
+        <div class="chip"><span class="sample" style="font-weight:600;">Aa</span><span class="label">Rounded</span><span class="desc" data-i18n="font6.desc">Bo tròn, mềm mại</span></div>
       </div>
 
-      <h3 style="font-size:15px;margin:0 0 12px;color:var(--text-secondary);">Màu chữ &amp; màu nền</h3>
+      <h3 class="subheading" data-i18n="customize.colorsHeading">Màu chữ &amp; màu nền</h3>
       <div class="grid" style="margin-bottom:24px;">
-        <div class="card"><h3>Màu đặc</h3><p>Chọn qua thanh trượt Hue, Saturation, Brightness hoặc nhập trực tiếp mã HEX / RGB / HSL.</p></div>
-        <div class="card"><h3>Gradient 2 màu</h3><p>Chọn 2 màu chuyển sắc và góc xoay 0–355° — áp dụng được cho cả chữ lẫn nền.</p></div>
-        <div class="card"><h3>Ảnh nền</h3><p>Chọn một ảnh từ thư viện làm nền thay cho màu/gradient, xóa dễ dàng ngay trong cùng bảng chọn màu.</p></div>
+        <div class="card"><h3 data-i18n="color1.title">Màu đặc</h3><p data-i18n="color1.desc">Chọn qua thanh trượt Hue, Saturation, Brightness hoặc nhập trực tiếp mã HEX / RGB / HSL.</p></div>
+        <div class="card"><h3 data-i18n="color2.title">Gradient 2 màu</h3><p data-i18n="color2.desc">Chọn 2 màu chuyển sắc và góc xoay 0–355° — áp dụng được cho cả chữ lẫn nền.</p></div>
+        <div class="card"><h3 data-i18n="color3.title">Ảnh nền</h3><p data-i18n="color3.desc">Chọn một ảnh từ thư viện làm nền thay cho màu/gradient, xóa dễ dàng ngay trong cùng bảng chọn màu.</p></div>
       </div>
 
-      <h3 style="font-size:15px;margin:0 0 12px;color:var(--text-secondary);">5 hiệu ứng chữ (kết hợp được với mọi hướng cuộn)</h3>
+      <h3 class="subheading" data-i18n="customize.effectsHeading">5 hiệu ứng chữ (kết hợp được với mọi hướng cuộn)</h3>
       <div class="chip-grid" style="margin-bottom:24px;">
-        <div class="chip"><span class="label">Nhấp nháy</span><span class="desc">Ẩn/hiện đều đặn</span></div>
-        <div class="chip"><span class="label">Mờ dần</span><span class="desc">Độ mờ lên xuống nhẹ nhàng</span></div>
-        <div class="chip"><span class="label">Nhịp đập</span><span class="desc">Co giãn theo nhịp</span></div>
-        <div class="chip"><span class="label">Sóng</span><span class="desc">Nhấp nhô lên xuống</span></div>
-        <div class="chip"><span class="label">Neon</span><span class="desc">Chớp tắt ngẫu nhiên như đèn neon</span></div>
+        <div class="chip"><span class="label" data-i18n="effect1.label">Nhấp nháy</span><span class="desc" data-i18n="effect1.desc">Ẩn/hiện đều đặn</span></div>
+        <div class="chip"><span class="label" data-i18n="effect2.label">Mờ dần</span><span class="desc" data-i18n="effect2.desc">Độ mờ lên xuống nhẹ nhàng</span></div>
+        <div class="chip"><span class="label" data-i18n="effect3.label">Nhịp đập</span><span class="desc" data-i18n="effect3.desc">Co giãn theo nhịp</span></div>
+        <div class="chip"><span class="label" data-i18n="effect4.label">Sóng</span><span class="desc" data-i18n="effect4.desc">Nhấp nhô lên xuống</span></div>
+        <div class="chip"><span class="label" data-i18n="effect5.label">Neon</span><span class="desc" data-i18n="effect5.desc">Chớp tắt ngẫu nhiên như đèn neon</span></div>
       </div>
 
-      <h3 style="font-size:15px;margin:0 0 12px;color:var(--text-secondary);">7 hướng hiển thị</h3>
+      <h3 class="subheading" data-i18n="customize.directionsHeading">7 hướng hiển thị</h3>
       <div class="chip-grid">
-        <div class="chip"><span class="sample">←</span><span class="label">Trái</span></div>
-        <div class="chip"><span class="sample">→</span><span class="label">Phải</span></div>
-        <div class="chip"><span class="sample">↑</span><span class="label">Lên</span></div>
-        <div class="chip"><span class="sample">↓</span><span class="label">Xuống</span></div>
-        <div class="chip"><span class="sample">⬜</span><span class="label">Tĩnh</span><span class="desc">Đứng yên giữa màn hình</span></div>
-        <div class="chip"><span class="sample">⊕</span><span class="label">Phóng to</span><span class="desc">Chữ lớn dần liên tục</span></div>
-        <div class="chip"><span class="sample">⊖</span><span class="label">Thu nhỏ</span><span class="desc">Chữ nhỏ dần liên tục</span></div>
+        <div class="chip"><span class="sample">←</span><span class="label" data-i18n="dir1.label">Trái</span></div>
+        <div class="chip"><span class="sample">→</span><span class="label" data-i18n="dir2.label">Phải</span></div>
+        <div class="chip"><span class="sample">↑</span><span class="label" data-i18n="dir3.label">Lên</span></div>
+        <div class="chip"><span class="sample">↓</span><span class="label" data-i18n="dir4.label">Xuống</span></div>
+        <div class="chip"><span class="sample">⬜</span><span class="label" data-i18n="dir5.label">Tĩnh</span><span class="desc" data-i18n="dir5.desc">Đứng yên giữa màn hình</span></div>
+        <div class="chip"><span class="sample">⊕</span><span class="label" data-i18n="dir6.label">Phóng to</span><span class="desc" data-i18n="dir6.desc">Chữ lớn dần liên tục</span></div>
+        <div class="chip"><span class="sample">⊖</span><span class="label" data-i18n="dir7.label">Thu nhỏ</span><span class="desc" data-i18n="dir7.desc">Chữ nhỏ dần liên tục</span></div>
       </div>
-      <p class="section-desc" style="margin-top:16px;">Ngoài ra bạn chỉnh được cỡ chữ, tốc độ cuộn (px/giây) và khoảng cách giữa các lần lặp bằng thanh trượt.</p>
+      <p class="section-desc" style="margin-top:16px;" data-i18n="customize.trailing">Ngoài ra bạn chỉnh được cỡ chữ, tốc độ cuộn (px/giây) và khoảng cách giữa các lần lặp bằng thanh trượt.</p>
     </section>
 
     <section id="manage">
-      <p class="eyebrow">Lưu &amp; quản lý</p>
-      <h2>Tạo một lần, dùng lại bất cứ khi nào</h2>
+      <p class="eyebrow" data-i18n="manage.eyebrow">Lưu &amp; quản lý</p>
+      <h2 data-i18n="manage.h2">Tạo một lần, dùng lại bất cứ khi nào</h2>
       <div class="grid">
-        <div class="card"><h3>Cấu hình đã lưu</h3><p>Lưu không giới hạn cấu hình LED Scroller kèm tên riêng — đổi tên, ghi đè hoặc xóa bất cứ lúc nào.</p></div>
-        <div class="card"><h3>Lịch sử 10 lần gần nhất</h3><p>Mỗi lần bấm Play đều được ghi lại — mở lại nhanh mà không cần lưu thủ công.</p></div>
-        <div class="card"><h3>Slideshow đã lưu</h3><p>Lưu tối đa 5 bộ slideshow hoàn chỉnh, nạp lại toàn bộ slide chỉ với một lần chạm.</p></div>
-        <div class="card"><h3>Kịch bản đã lưu</h3><p>Lưu tối đa 5 kịch bản Teleprompter để dùng lại cho các buổi quay/đọc khác nhau.</p></div>
+        <div class="card"><h3 data-i18n="manage1.title">Cấu hình đã lưu</h3><p data-i18n="manage1.desc">Lưu không giới hạn cấu hình LED Scroller kèm tên riêng — đổi tên, ghi đè hoặc xóa bất cứ lúc nào.</p></div>
+        <div class="card"><h3 data-i18n="manage2.title">Lịch sử 10 lần gần nhất</h3><p data-i18n="manage2.desc">Mỗi lần bấm Play đều được ghi lại — mở lại nhanh mà không cần lưu thủ công.</p></div>
+        <div class="card"><h3 data-i18n="manage3.title">Slideshow đã lưu</h3><p data-i18n="manage3.desc">Lưu tối đa 5 bộ slideshow hoàn chỉnh, nạp lại toàn bộ slide chỉ với một lần chạm.</p></div>
+        <div class="card"><h3 data-i18n="manage4.title">Kịch bản đã lưu</h3><p data-i18n="manage4.desc">Lưu tối đa 5 kịch bản Teleprompter để dùng lại cho các buổi quay/đọc khác nhau.</p></div>
       </div>
     </section>
 
     <section id="personalize">
-      <p class="eyebrow">Cá nhân hóa app</p>
-      <h2>Giao diện theo ý bạn</h2>
+      <p class="eyebrow" data-i18n="personalize.eyebrow">Cá nhân hóa app</p>
+      <h2 data-i18n="personalize.h2">Giao diện theo ý bạn</h2>
       <div class="grid">
-        <div class="card"><h3>Sáng / Tối</h3><p>Chuyển đổi giao diện sáng — tối, được ghi nhớ cho lần mở app sau.</p></div>
-        <div class="card"><h3>7 ngôn ngữ</h3><p>Tiếng Việt, English, 中文, Español, العربية, हिन्दी, Français — đổi ngay trong app, không cần khởi động lại.</p></div>
+        <div class="card"><h3 data-i18n="p1.title">Sáng / Tối</h3><p data-i18n="p1.desc">Chuyển đổi giao diện sáng — tối, được ghi nhớ cho lần mở app sau.</p></div>
+        <div class="card"><h3 data-i18n="p2.title">7 ngôn ngữ</h3><p data-i18n="p2.desc">Tiếng Việt, English, 中文, Español, العربية, हिन्दी, Français — đổi ngay trong app, không cần khởi động lại.</p></div>
       </div>
     </section>
 
     <section id="guide">
-      <p class="eyebrow">Hướng dẫn sử dụng</p>
-      <h2>Chỉ mất 4 bước để lên hình</h2>
+      <p class="eyebrow" data-i18n="guide.eyebrow">Hướng dẫn sử dụng</p>
+      <h2 data-i18n="guide.h2">Chỉ mất 4 bước để lên hình</h2>
       <ol class="steps">
         <li>
-          <h3>Chọn chế độ</h3>
-          <p>Mở app và chọn một trong ba chế độ: LED Scroller, Slideshow hoặc Teleprompter từ màn hình chọn chế độ ở đầu trang.</p>
+          <h3 data-i18n="step1.title">Chọn chế độ</h3>
+          <p data-i18n="step1.desc">Mở app và chọn một trong ba chế độ: LED Scroller, Slideshow hoặc Teleprompter từ màn hình chọn chế độ ở đầu trang.</p>
         </li>
         <li>
-          <h3>Soạn nội dung</h3>
-          <p>Nhập chữ (hoặc kịch bản/slide), chỉnh font, màu, tốc độ, hiệu ứng... Có thể bắt đầu nhanh từ một trong 6 mẫu dựng sẵn. Mọi thay đổi hiện ngay trong khung xem trước.</p>
+          <h3 data-i18n="step2.title">Soạn nội dung</h3>
+          <p data-i18n="step2.desc">Nhập chữ (hoặc kịch bản/slide), chỉnh font, màu, tốc độ, hiệu ứng... Có thể bắt đầu nhanh từ một trong 6 mẫu dựng sẵn. Mọi thay đổi hiện ngay trong khung xem trước.</p>
         </li>
         <li>
-          <h3>Bấm PLAY</h3>
-          <p>App chuyển sang chế độ toàn màn hình, tự giữ sáng màn hình trong lúc trình chiếu. Với một số chế độ cuộn ngang, hãy xoay điện thoại sang ngang khi được nhắc.</p>
+          <h3 data-i18n="step3.title">Bấm PLAY</h3>
+          <p data-i18n="step3.desc">App chuyển sang chế độ toàn màn hình, tự giữ sáng màn hình trong lúc trình chiếu. Với một số chế độ cuộn ngang, hãy xoay điện thoại sang ngang khi được nhắc.</p>
         </li>
         <li>
-          <h3>Điều khiển khi đang chiếu</h3>
-          <p>Thao tác chạm khác nhau tùy theo chế độ — xem chi tiết bên dưới.</p>
+          <h3 data-i18n="step4.title">Điều khiển khi đang chiếu</h3>
+          <p data-i18n="step4.desc">Thao tác chạm khác nhau tùy theo chế độ — xem chi tiết bên dưới.</p>
         </li>
       </ol>
 
       <div class="gesture-table">
         <div class="gesture-row">
           <span class="icon">▶</span>
-          <div><h4>LED Scroller</h4><p>Chạm bất kỳ đâu trên màn hình để thoát.</p></div>
+          <div><h4 data-i18n="gesture1.title">LED Scroller</h4><p data-i18n="gesture1.desc">Chạm bất kỳ đâu trên màn hình để thoát.</p></div>
         </div>
         <div class="gesture-row">
           <span class="icon">⊞</span>
-          <div><h4>Slideshow</h4><p>Chạm nửa trái để về slide trước, nửa phải để sang slide kế tiếp. Giữ chạm để thoát.</p></div>
+          <div><h4 data-i18n="gesture2.title">Slideshow</h4><p data-i18n="gesture2.desc">Chạm nửa trái để về slide trước, nửa phải để sang slide kế tiếp. Giữ chạm để thoát.</p></div>
         </div>
         <div class="gesture-row">
           <span class="icon">📜</span>
-          <div><h4>Teleprompter</h4><p>Chạm một lần để tạm dừng/tiếp tục cuộn. Giữ chạm để thoát.</p></div>
+          <div><h4 data-i18n="gesture3.title">Teleprompter</h4><p data-i18n="gesture3.desc">Chạm một lần để tạm dừng/tiếp tục cuộn. Giữ chạm để thoát.</p></div>
         </div>
       </div>
     </section>
 
     <section id="credits">
-      <p class="eyebrow">Lượt phát</p>
-      <h2>Dùng miễn phí, xem quảng cáo khi cần thêm lượt</h2>
-      <p class="section-desc">Mỗi lần bấm PLAY dùng 1 lượt phát. Bạn luôn có sẵn lượt miễn phí tự hồi phục theo thời gian; hết lượt thì xem một quảng cáo ngắn để nhận thêm ngay lập tức — hoàn toàn tùy chọn, không bắt buộc.</p>
+      <p class="eyebrow" data-i18n="credits.eyebrow">Lượt phát</p>
+      <h2 data-i18n="credits.h2">Dùng miễn phí, xem quảng cáo khi cần thêm lượt</h2>
+      <p class="section-desc" data-i18n="credits.desc">Mỗi lần bấm PLAY dùng 1 lượt phát. Bạn luôn có sẵn lượt miễn phí tự hồi phục theo thời gian; hết lượt thì xem một quảng cáo ngắn để nhận thêm ngay lập tức — hoàn toàn tùy chọn, không bắt buộc.</p>
       <div class="credit-stats">
-        <div class="credit-stat"><span class="num">3</span><span class="lbl">lượt miễn phí sẵn có</span></div>
-        <div class="credit-stat"><span class="num">30 phút</span><span class="lbl">hồi thêm 1 lượt (tối đa 3)</span></div>
-        <div class="credit-stat"><span class="num">+1</span><span class="lbl">lượt mỗi lần xem quảng cáo</span></div>
-        <div class="credit-stat"><span class="num">24 giờ</span><span class="lbl">hiệu lực của lượt xem quảng cáo</span></div>
+        <div class="credit-stat"><span class="num">3</span><span class="lbl" data-i18n="stat1.lbl">lượt miễn phí sẵn có</span></div>
+        <div class="credit-stat"><span class="num" data-i18n="stat2.num">30 phút</span><span class="lbl" data-i18n="stat2.lbl">hồi thêm 1 lượt (tối đa 3)</span></div>
+        <div class="credit-stat"><span class="num">+1</span><span class="lbl" data-i18n="stat3.lbl">lượt mỗi lần xem quảng cáo</span></div>
+        <div class="credit-stat"><span class="num" data-i18n="stat4.num">24 giờ</span><span class="lbl" data-i18n="stat4.lbl">hiệu lực của lượt xem quảng cáo</span></div>
       </div>
     </section>
 
     <section id="faq">
-      <p class="eyebrow">Câu hỏi thường gặp</p>
+      <p class="eyebrow" data-i18n="faq.eyebrow">Câu hỏi thường gặp</p>
       <h2>FAQ</h2>
       <dl>
         <div class="faq-item">
-          <dt>Text Scroller có miễn phí không?</dt>
-          <dd>Có. Tải và sử dụng toàn bộ tính năng hoàn toàn miễn phí. App chỉ hiển thị quảng cáo tùy chọn khi bạn chủ động xem để nhận thêm lượt phát.</dd>
+          <dt data-i18n="q1.q">Text Scroller có miễn phí không?</dt>
+          <dd data-i18n="q1.a">Có. Tải và sử dụng toàn bộ tính năng hoàn toàn miễn phí. App chỉ hiển thị quảng cáo tùy chọn khi bạn chủ động xem để nhận thêm lượt phát.</dd>
         </div>
         <div class="faq-item">
-          <dt>Có cần kết nối internet không?</dt>
-          <dd>Không. Soạn, chỉnh, lưu và trình chiếu nội dung đều hoạt động hoàn toàn offline. Internet chỉ cần khi bạn xem quảng cáo để nhận thêm lượt phát.</dd>
+          <dt data-i18n="q2.q">Có cần kết nối internet không?</dt>
+          <dd data-i18n="q2.a">Không. Soạn, chỉnh, lưu và trình chiếu nội dung đều hoạt động hoàn toàn offline. Internet chỉ cần khi bạn xem quảng cáo để nhận thêm lượt phát.</dd>
         </div>
         <div class="faq-item">
-          <dt>Nội dung tôi nhập có được gửi lên máy chủ nào không?</dt>
-          <dd>Không. Toàn bộ văn bản, cấu hình màu/font, ảnh nền, lịch sử và các mục đã lưu chỉ lưu cục bộ trên chính thiết bị của bạn. Xem chi tiết tại <a href="privacy.html">Chính sách quyền riêng tư</a>.</dd>
+          <dt data-i18n="q3.q">Nội dung tôi nhập có được gửi lên máy chủ nào không?</dt>
+          <dd data-i18n="q3.a">Không. Toàn bộ văn bản, cấu hình màu/font, ảnh nền, lịch sử và các mục đã lưu chỉ lưu cục bộ trên chính thiết bị của bạn. Xem chi tiết tại <a href="privacy.html">Chính sách quyền riêng tư</a>.</dd>
         </div>
         <div class="faq-item">
-          <dt>App hỗ trợ những ngôn ngữ nào?</dt>
-          <dd>7 ngôn ngữ: Tiếng Việt, English, 中文, Español, العربية, हिन्दी, Français — chuyển đổi ngay trong app.</dd>
+          <dt data-i18n="q4.q">App hỗ trợ những ngôn ngữ nào?</dt>
+          <dd data-i18n="q4.a">7 ngôn ngữ: Tiếng Việt, English, 中文, Español, العربية, हिन्दी, Français — chuyển đổi ngay trong app.</dd>
         </div>
         <div class="faq-item">
-          <dt>Có bản iOS không?</dt>
-          <dd>Hiện tại Text Scroller có trên Google Play dành cho Android.</dd>
+          <dt data-i18n="q5.q">Có bản iOS không?</dt>
+          <dd data-i18n="q5.a">Hiện tại Text Scroller có trên Google Play dành cho Android.</dd>
         </div>
         <div class="faq-item">
-          <dt>Tôi gặp lỗi hoặc muốn góp ý thì làm sao?</dt>
-          <dd>Dùng mục gửi phản hồi/báo lỗi ngay trong app để gửi trực tiếp cho nhà phát triển, hoặc liên hệ qua <a href="mailto:vanlinh.58th1@gmail.com">vanlinh.58th1@gmail.com</a>.</dd>
+          <dt data-i18n="q6.q">Tôi gặp lỗi hoặc muốn góp ý thì làm sao?</dt>
+          <dd data-i18n="q6.a">Dùng mục gửi phản hồi/báo lỗi ngay trong app để gửi trực tiếp cho nhà phát triển, hoặc liên hệ qua <a href="mailto:vanlinh.58th1@gmail.com">vanlinh.58th1@gmail.com</a>.</dd>
         </div>
       </dl>
     </section>
 
     <footer>
       <div class="links">
-        <a href="privacy.html">Chính sách quyền riêng tư</a>
-        <a href="mailto:vanlinh.58th1@gmail.com">Liên hệ</a>
+        <a href="privacy.html" data-i18n="footer.privacy">Chính sách quyền riêng tư</a>
+        <a href="mailto:vanlinh.58th1@gmail.com" data-i18n="footer.contact">Liên hệ</a>
         <a href="https://play.google.com/store/apps/details?id=com.text_scroller" target="_blank" rel="noopener">Google Play</a>
       </div>
       © 2026 Text Scroller
     </footer>
   </div>
+
+  <script>
+  (function () {
+    var root = document.documentElement;
+    var THEME_KEY = 'ts-theme';
+    var LANG_KEY = 'ts-lang';
+
+    // ── Theme (auto by system + manual override) ──────────────────────────
+    function systemPrefersLight() {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    }
+    function effectiveTheme() {
+      var stored = localStorage.getItem(THEME_KEY);
+      if (stored === 'light' || stored === 'dark') return stored;
+      return systemPrefersLight() ? 'light' : 'dark';
+    }
+    function paintThemeButton() {
+      var btn = document.getElementById('themeToggle');
+      if (btn) btn.textContent = effectiveTheme() === 'dark' ? '☀️' : '🌙';
+    }
+    function syncThemeAttr() {
+      var stored = localStorage.getItem(THEME_KEY);
+      if (stored === 'light' || stored === 'dark') {
+        root.setAttribute('data-theme', stored);
+      } else {
+        root.removeAttribute('data-theme');
+      }
+      paintThemeButton();
+    }
+    syncThemeAttr();
+    var themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        localStorage.setItem(THEME_KEY, effectiveTheme() === 'dark' ? 'light' : 'dark');
+        syncThemeAttr();
+      });
+    }
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () {
+        if (!localStorage.getItem(THEME_KEY)) paintThemeButton();
+      });
+    }
+
+    // ── i18n ────────────────────────────────────────────────────────────
+    var I18N = {
+      en: {
+        "nav.modes": "Modes", "nav.templates": "Templates", "nav.customize": "Customize",
+        "nav.manage": "Save &amp; manage", "nav.guide": "How to use", "nav.credits": "Play credits", "nav.faq": "FAQ",
+        "header.tagline": "Turn your phone into a full-screen LED text board, slideshow display, and teleprompter — set it up in seconds, play instantly.",
+        "header.cta": "▶ Get it on Google Play",
+        "header.ctaNote": "Free · No account needed · Your data stays on your device",
+        "modes.eyebrow": "3 modes in one app",
+        "modes.h2": "Pick the right mode for what you need",
+        "modes.desc": "Text Scroller combines the 3 most popular full-screen display tools into a single app — switch between them with one tap.",
+        "modes.card1.title": "LED Scroller",
+        "modes.card1.p": "Full-screen scrolling text like an LED sign — great for taxi name boards, airport pickups, table ads, and event messages.",
+        "modes.card1.li1": "7 directions: scroll left/right/up/down, static, zoom in, zoom out",
+        "modes.card1.li2": "6 fonts, customizable text &amp; background colors, 5 text effects",
+        "modes.card2.title": "Slideshow",
+        "modes.card2.p": "Play multiple slides in sequence with smooth auto-transitions — each slide has its own color, font, and background image.",
+        "modes.card2.li1": "Set the display duration for each slide",
+        "modes.card2.li2": "Save as a slideshow set to reuse later",
+        "modes.card3.title": "Teleprompter",
+        "modes.card3.p": "Scroll your script vertically to read on camera, with speed adjustable to match your reading pace.",
+        "modes.card3.li1": "Tap to pause instantly whenever you need to",
+        "modes.card3.li2": "Save multiple scripts and reuse them anytime",
+        "templates.eyebrow": "Quick start",
+        "templates.h2": "6 ready-made templates — use them instantly",
+        "templates.desc": "Each template comes with font, color and speed already tuned for a specific situation — pick one and go, or tweak it however you like.",
+        "tpl1.h3": "Welcome guests", "tpl1.p": "Slim Neo font, gold text on deep purple, medium speed — great for reception desks and events.",
+        "tpl2.h3": "Taxi / ride sign", "tpl2.p": "Extra-large bold text, black on yellow, readable from a distance — place it on your dashboard.",
+        "tpl3.h3": "Music events", "tpl3.p": "Neo font with a neon pink → cyan gradient, fast speed — stands out under stage lighting.",
+        "tpl4.h3": "Airport pickup", "tpl4.p": "Very large bold text, black on white, high contrast — just swap in the guest's name.",
+        "tpl5.h3": "News ticker", "tpl5.p": "White on red, very fast speed — like a breaking-news ticker on TV.",
+        "tpl6.h3": "Urgent alert", "tpl6.p": "White on orange with a blinking effect — grabs attention instantly.",
+        "customize.eyebrow": "Unlimited customization",
+        "customize.h2": "Adjust every detail your way",
+        "customize.desc": "Every change appears in real time in the live preview on the editing screen, before you hit Play.",
+        "customize.fontsHeading": "6 fonts",
+        "font1.desc": "Bold, easy to read from afar", "font2.desc": "Slim, with a glowing neon effect",
+        "font3.desc": "Italic", "font4.desc": "Serif, formal",
+        "font5.desc": "Even strokes, digital-display style", "font6.desc": "Rounded, soft",
+        "customize.colorsHeading": "Text &amp; background color",
+        "color1.title": "Solid color", "color1.desc": "Pick with Hue, Saturation, and Brightness sliders, or type a HEX / RGB / HSL code directly.",
+        "color2.title": "2-color gradient", "color2.desc": "Choose 2 blending colors and a 0–355° angle — works for both text and background.",
+        "color3.title": "Background image", "color3.desc": "Pick a photo from your library as the background instead of a color/gradient, and remove it just as easily from the same color panel.",
+        "customize.effectsHeading": "5 text effects (works with any scroll direction)",
+        "effect1.label": "Blink", "effect1.desc": "Steady on/off flashing",
+        "effect2.label": "Fade", "effect2.desc": "Gentle opacity fade in and out",
+        "effect3.label": "Pulse", "effect3.desc": "Rhythmic scaling in and out",
+        "effect4.label": "Wave", "effect4.desc": "Bobs up and down like a wave",
+        "effect5.label": "Neon", "effect5.desc": "Flickers randomly like a neon sign",
+        "customize.directionsHeading": "7 display directions",
+        "dir1.label": "Left", "dir2.label": "Right", "dir3.label": "Up", "dir4.label": "Down",
+        "dir5.label": "Static", "dir5.desc": "Stays still in the center",
+        "dir6.label": "Zoom in", "dir6.desc": "Text keeps growing larger",
+        "dir7.label": "Zoom out", "dir7.desc": "Text keeps shrinking smaller",
+        "customize.trailing": "You can also adjust font size, scroll speed (px/second), and the gap between repeats using sliders.",
+        "manage.eyebrow": "Save &amp; manage",
+        "manage.h2": "Create once, reuse anytime",
+        "manage1.title": "Saved configs", "manage1.desc": "Save unlimited LED Scroller configs with their own names — rename, overwrite, or delete anytime.",
+        "manage2.title": "History of your last 10 plays", "manage2.desc": "Every time you hit Play, it's recorded — reopen it quickly without saving manually.",
+        "manage3.title": "Saved slideshows", "manage3.desc": "Save up to 5 complete slideshow sets and reload all their slides with a single tap.",
+        "manage4.title": "Saved scripts", "manage4.desc": "Save up to 5 teleprompter scripts to reuse across different recordings or readings.",
+        "personalize.eyebrow": "Personalize the app",
+        "personalize.h2": "An interface that's yours",
+        "p1.title": "Light / Dark", "p1.desc": "Switch between light and dark interface — your choice is remembered for next time.",
+        "p2.title": "7 languages", "p2.desc": "Vietnamese, English, Chinese, Spanish, Arabic, Hindi, French — switch instantly in the app, no restart needed.",
+        "guide.eyebrow": "How to use",
+        "guide.h2": "Just 4 steps to get on screen",
+        "step1.title": "Choose a mode", "step1.desc": "Open the app and pick one of the three modes — LED Scroller, Slideshow, or Teleprompter — from the mode picker screen.",
+        "step2.title": "Write your content", "step2.desc": "Type your text (or script/slides), then adjust font, colors, speed, effects, and more. You can also start quickly from one of the 6 built-in templates. Every change shows up instantly in the preview.",
+        "step3.title": "Tap PLAY", "step3.desc": "The app switches to full-screen mode and keeps your screen awake while playing. For some horizontal-scroll setups, rotate your phone to landscape when prompted.",
+        "step4.title": "Control it while playing", "step4.desc": "Touch gestures differ by mode — see the cheat sheet below.",
+        "gesture1.title": "LED Scroller", "gesture1.desc": "Tap anywhere on the screen to exit.",
+        "gesture2.title": "Slideshow", "gesture2.desc": "Tap the left half to go to the previous slide, the right half for the next one. Long-press to exit.",
+        "gesture3.title": "Teleprompter", "gesture3.desc": "Tap once to pause or resume scrolling. Long-press to exit.",
+        "credits.eyebrow": "Play credits",
+        "credits.h2": "Free to use — watch an ad if you need more plays",
+        "credits.desc": "Each tap on PLAY uses 1 credit. You always have free credits that regenerate over time; once they run out, watch a short ad to get one instantly — entirely optional, never required.",
+        "stat1.lbl": "free credits available",
+        "stat2.num": "30 min", "stat2.lbl": "to regenerate 1 credit (up to 3)",
+        "stat3.lbl": "credit per ad you watch",
+        "stat4.num": "24 hours", "stat4.lbl": "validity of ad-earned credits",
+        "faq.eyebrow": "Frequently asked questions",
+        "q1.q": "Is Text Scroller free?", "q1.a": "Yes. Downloading and using every feature is completely free. The app only shows ads when you choose to watch one for extra play credits.",
+        "q2.q": "Do I need an internet connection?", "q2.a": "No. Writing, editing, saving, and playing content all work completely offline. Internet is only needed when you watch an ad for extra credits.",
+        "q3.q": "Is the content I enter sent to any server?", "q3.a": "No. All text, color/font settings, background images, history, and saved items stay stored locally on your own device only. See details in the <a href=\"privacy.html\">Privacy Policy</a>.",
+        "q4.q": "What languages does the app support?", "q4.a": "7 languages: Vietnamese, English, Chinese, Spanish, Arabic, Hindi, and French — switch instantly inside the app.",
+        "q5.q": "Is there an iOS version?", "q5.a": "Text Scroller is currently available on Google Play for Android.",
+        "q6.q": "I found a bug or want to give feedback — how do I do that?", "q6.a": "Use the feedback/bug report option right inside the app to reach the developer directly, or contact <a href=\"mailto:vanlinh.58th1@gmail.com\">vanlinh.58th1@gmail.com</a>.",
+        "footer.privacy": "Privacy Policy", "footer.contact": "Contact"
+      },
+      zh: {
+        "nav.modes": "模式", "nav.templates": "模板", "nav.customize": "自定义",
+        "nav.manage": "保存管理", "nav.guide": "使用指南", "nav.credits": "播放次数", "nav.faq": "常见问题",
+        "header.tagline": "把手机变成全屏 LED 跑马灯、幻灯片放映屏和提词器 —— 几秒内设置好，立即播放。",
+        "header.cta": "▶ 在 Google Play 下载",
+        "header.ctaNote": "免费使用 · 无需注册账号 · 数据保存在本机",
+        "modes.eyebrow": "一个 App，三种模式",
+        "modes.h2": "选择适合你需求的模式",
+        "modes.desc": "Text Scroller 把三种最常用的全屏显示工具集于一身 —— 轻轻一点即可切换。",
+        "modes.card1.title": "LED 跑马灯",
+        "modes.card1.p": "全屏滚动文字，如同 LED 显示屏 —— 适合出租车招牌、机场接机、桌牌广告、活动通知。",
+        "modes.card1.li1": "7 种方向：左/右/上/下滚动、静止、放大、缩小",
+        "modes.card1.li2": "6 种字体，可自定义文字与背景颜色，5 种文字特效",
+        "modes.card2.title": "幻灯片",
+        "modes.card2.p": "多张幻灯片依次自动播放，切换流畅 —— 每张幻灯片可单独设置颜色、字体和背景图片。",
+        "modes.card2.li1": "可为每张幻灯片单独设置显示时长",
+        "modes.card2.li2": "保存为幻灯片组，方便下次直接使用",
+        "modes.card3.title": "提词器",
+        "modes.card3.p": "脚本竖直滚动，方便对着镜头阅读，滚动速度可根据你的阅读节奏调整。",
+        "modes.card3.li1": "随时点击屏幕即可暂停",
+        "modes.card3.li2": "可保存多份脚本，随时取用",
+        "templates.eyebrow": "快速开始",
+        "templates.h2": "6 个内置模板，开箱即用",
+        "templates.desc": "每个模板都预设了适合特定场景的字体、颜色和速度 —— 选中即可使用，也可以自由调整。",
+        "tpl1.h3": "迎接宾客", "tpl1.p": "纤细的 Neo 字体，深紫底金色字，速度适中 —— 适合前台迎宾和活动现场。",
+        "tpl2.h3": "出租车/网约车招牌", "tpl2.p": "特大粗体字，黄底黑字，远处也能看清 —— 放在车内仪表台上即可。",
+        "tpl3.h3": "音乐活动", "tpl3.p": "Neo 字体，霓虹粉到青色渐变，速度较快 —— 在舞台灯光下十分醒目。",
+        "tpl4.h3": "机场接机", "tpl4.p": "超大粗体字，白底黑字，对比强烈 —— 只需把文字改成客人的姓名。",
+        "tpl5.h3": "新闻跑马灯", "tpl5.p": "红底白字，速度很快 —— 就像电视上的突发新闻跑马灯。",
+        "tpl6.h3": "紧急通知", "tpl6.p": "橙底白字，配合闪烁特效 —— 第一时间吸引注意力。",
+        "customize.eyebrow": "自由自定义",
+        "customize.h2": "随心调整每一个细节",
+        "customize.desc": "所有修改都会在编辑界面的实时预览中即时呈现，再决定是否播放。",
+        "customize.fontsHeading": "6 种字体",
+        "font1.desc": "粗体，远距离清晰易读", "font2.desc": "纤细字体，带霓虹发光效果",
+        "font3.desc": "斜体", "font4.desc": "衬线字体，庄重正式",
+        "font5.desc": "字宽均匀，电子显示屏风格", "font6.desc": "圆润柔和",
+        "customize.colorsHeading": "文字与背景颜色",
+        "color1.title": "纯色", "color1.desc": "通过色相、饱和度、亮度滑块选择，或直接输入 HEX / RGB / HSL 色值。",
+        "color2.title": "双色渐变", "color2.desc": "选择两种渐变颜色和 0–355° 的角度 —— 文字和背景都可以使用。",
+        "color3.title": "背景图片", "color3.desc": "从相册选择一张图片作为背景，替代纯色或渐变，也可以在同一面板中随时移除。",
+        "customize.effectsHeading": "5 种文字特效（可与任意滚动方向搭配）",
+        "effect1.label": "闪烁", "effect1.desc": "有规律地忽隐忽现",
+        "effect2.label": "淡入淡出", "effect2.desc": "透明度轻柔起伏",
+        "effect3.label": "脉冲", "effect3.desc": "有节奏地缩放",
+        "effect4.label": "波浪", "effect4.desc": "像波浪一样上下起伏",
+        "effect5.label": "霓虹", "effect5.desc": "像霓虹灯一样随机闪烁",
+        "customize.directionsHeading": "7 种显示方向",
+        "dir1.label": "向左", "dir2.label": "向右", "dir3.label": "向上", "dir4.label": "向下",
+        "dir5.label": "静止", "dir5.desc": "文字静止居中显示",
+        "dir6.label": "放大", "dir6.desc": "文字持续放大",
+        "dir7.label": "缩小", "dir7.desc": "文字持续缩小",
+        "customize.trailing": "此外还可以通过滑块调整字号、滚动速度（像素/秒）以及重复间距。",
+        "manage.eyebrow": "保存与管理",
+        "manage.h2": "一次创建，随时复用",
+        "manage1.title": "已保存的配置", "manage1.desc": "可无限保存 LED 跑马灯配置并自定义名称 —— 随时重命名、覆盖或删除。",
+        "manage2.title": "最近 10 次播放记录", "manage2.desc": "每次点击播放都会自动记录 —— 无需手动保存也能快速重开。",
+        "manage3.title": "已保存的幻灯片", "manage3.desc": "最多保存 5 组完整幻灯片，点一下即可整组载入。",
+        "manage4.title": "已保存的脚本", "manage4.desc": "最多保存 5 份提词器脚本，方便在不同录制/朗读场合重复使用。",
+        "personalize.eyebrow": "个性化设置",
+        "personalize.h2": "打造专属界面",
+        "p1.title": "浅色/深色", "p1.desc": "自由切换浅色与深色界面，选择会自动保存供下次使用。",
+        "p2.title": "7 种语言", "p2.desc": "越南语、英语、中文、西班牙语、阿拉伯语、印地语、法语 —— 应用内即可即时切换，无需重启。",
+        "guide.eyebrow": "使用指南",
+        "guide.h2": "只需 4 步即可上线播放",
+        "step1.title": "选择模式", "step1.desc": "打开应用，在模式选择界面中选择「滚动文字」「幻灯片」或「提词器」三种模式之一。",
+        "step2.title": "编辑内容", "step2.desc": "输入文字（或脚本/幻灯片内容），调整字体、颜色、速度、特效等，也可以直接从 6 个内置模板快速开始。所有修改都会立即显示在预览中。",
+        "step3.title": "点击播放", "step3.desc": "应用会切换到全屏模式，并在播放期间保持屏幕常亮。部分横向滚动设置需要按提示将手机转为横屏。",
+        "step4.title": "播放中的操作", "step4.desc": "不同模式的触控操作有所不同 —— 详见下方说明。",
+        "gesture1.title": "LED 跑马灯", "gesture1.desc": "点击屏幕任意位置即可退出。",
+        "gesture2.title": "幻灯片", "gesture2.desc": "点击屏幕左半边返回上一张，右半边前往下一张幻灯片；长按退出。",
+        "gesture3.title": "提词器", "gesture3.desc": "点击一次可暂停/继续滚动；长按退出。",
+        "credits.eyebrow": "播放次数",
+        "credits.h2": "免费使用，需要更多次数时可观看广告获取",
+        "credits.desc": "每次点击播放会消耗 1 次播放次数。你始终拥有会随时间自动恢复的免费次数；用完后可观看一段简短广告立即获得 1 次 —— 完全可选，并非强制。",
+        "stat1.lbl": "初始免费次数",
+        "stat2.num": "30 分钟", "stat2.lbl": "恢复 1 次（上限 3 次）",
+        "stat3.lbl": "每观看一次广告可得",
+        "stat4.num": "24 小时", "stat4.lbl": "广告获得次数的有效期",
+        "faq.eyebrow": "常见问题",
+        "q1.q": "Text Scroller 是免费的吗？", "q1.a": "是的。下载和使用所有功能完全免费。只有当你主动观看广告以获取更多播放次数时，才会显示广告。",
+        "q2.q": "需要联网使用吗？", "q2.a": "不需要。编辑、保存和播放内容都可以完全离线完成。只有观看广告获取更多播放次数时才需要联网。",
+        "q3.q": "我输入的内容会被上传到服务器吗？", "q3.a": "不会。所有文字、颜色/字体设置、背景图片、历史记录以及已保存的内容都只保存在你自己的设备本地。详见<a href=\"privacy.html\">隐私政策</a>。",
+        "q4.q": "应用支持哪些语言？", "q4.a": "支持 7 种语言：越南语、英语、中文、西班牙语、阿拉伯语、印地语和法语 —— 可在应用内即时切换。",
+        "q5.q": "有 iOS 版本吗？", "q5.a": "Text Scroller 目前仅在 Google Play 提供 Android 版本。",
+        "q6.q": "遇到问题或想提建议该怎么办？", "q6.a": "可直接在应用内使用「反馈/报告问题」功能联系开发者，或发送邮件至 <a href=\"mailto:vanlinh.58th1@gmail.com\">vanlinh.58th1@gmail.com</a>。",
+        "footer.privacy": "隐私政策", "footer.contact": "联系我们"
+      }
+    };
+
+    // vi is the language actually written in the HTML — capture it as the source of truth
+    // instead of duplicating it a third time in this dictionary.
+    var viMap = {};
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      viMap[el.getAttribute('data-i18n')] = el.innerHTML;
+    });
+    I18N.vi = viMap;
+
+    var META = {
+      vi: { desc: document.querySelector('meta[name="description"]').getAttribute('content'), htmlLang: 'vi' },
+      en: { desc: "Text Scroller: full-screen LED scrolling text, slideshow, and teleprompter for your phone. See full features and a usage guide. Free download on Google Play.", htmlLang: 'en' },
+      zh: { desc: "Text Scroller：手机全屏 LED 跑马灯、幻灯片放映和提词器工具。查看完整功能和使用指南，Google Play 免费下载。", htmlLang: 'zh' }
+    };
+
+    function detectLang() {
+      var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      if (nav.indexOf('vi') === 0) return 'vi';
+      if (nav.indexOf('zh') === 0) return 'zh';
+      return 'en';
+    }
+
+    function applyLang(lang) {
+      if (!I18N[lang]) lang = 'en';
+      var dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (dict[key] != null) el.innerHTML = dict[key];
+      });
+      var m = META[lang];
+      if (m) {
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', m.desc);
+        root.setAttribute('lang', m.htmlLang);
+      }
+      document.querySelectorAll('.langbtn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      localStorage.setItem(LANG_KEY, lang);
+    }
+
+    document.querySelectorAll('.langbtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        applyLang(b.getAttribute('data-lang'));
+      });
+    });
+
+    applyLang(localStorage.getItem(LANG_KEY) || detectLang());
+  })();
+  </script>
 </body>
 </html>

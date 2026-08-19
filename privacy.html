@@ -14,6 +14,24 @@
     --text-secondary: #b3b3b3;
     --accent: #44aaff;
   }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --border: #d1d1d6;
+      --text-primary: #1a1a1a;
+      --text-secondary: #3a3a3a;
+      --accent: #007aff;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f2f2f7;
+    --surface: #ffffff;
+    --border: #d1d1d6;
+    --text-primary: #1a1a1a;
+    --text-secondary: #3a3a3a;
+    --accent: #007aff;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -21,9 +39,49 @@
     background: var(--bg);
     color: var(--text-primary);
     line-height: 1.7;
+    transition: background 0.2s ease, color 0.2s ease;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
   a { color: var(--accent); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 24px 64px; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .back { font-size: 14px; text-decoration: none; }
+  .navcontrols { display: flex; align-items: center; gap: 8px; }
+  .langswitch { display: flex; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+  .langbtn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .langbtn.active { background: var(--accent); color: #ffffff; }
+  .themebtn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
   h1 { font-size: 26px; margin-bottom: 4px; }
   .updated { color: var(--text-secondary); font-size: 13px; margin-bottom: 32px; }
   h2 { font-size: 18px; margin-top: 32px; }
@@ -35,39 +93,182 @@
     padding: 20px 24px;
     margin-top: 24px;
   }
-  .back { display: inline-block; margin-bottom: 24px; font-size: 14px; }
+  @media (max-width: 480px) {
+    .wrap { padding: 16px 16px 48px; }
+    h1 { font-size: 22px; }
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="index.html">← Về trang chủ</a>
-    <h1>Chính sách quyền riêng tư</h1>
-    <p class="updated">Áp dụng cho ứng dụng <strong>Text Scroller</strong> (Android/iOS) · Cập nhật lần cuối: 18/08/2026</p>
-
-    <div class="card">
-      <p><strong>Tóm tắt:</strong> Text Scroller không yêu cầu đăng ký tài khoản và không thu thập nội dung bạn tạo (văn bản, ảnh nền, cấu hình) — toàn bộ được lưu <strong>cục bộ trên thiết bị</strong>. Ứng dụng có hiển thị quảng cáo (AdMob) và một tính năng gửi phản hồi tùy chọn, được mô tả chi tiết bên dưới.</p>
+    <div class="topbar">
+      <a class="back" href="index.html" data-i18n="back">← Về trang chủ</a>
+      <div class="navcontrols">
+        <div class="langswitch" role="group" aria-label="Language">
+          <button type="button" class="langbtn" data-lang="vi">VI</button>
+          <button type="button" class="langbtn" data-lang="en">EN</button>
+          <button type="button" class="langbtn" data-lang="zh">中</button>
+        </div>
+        <button type="button" class="themebtn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      </div>
     </div>
 
-    <h2>1. Dữ liệu do bạn tạo trong app</h2>
-    <p>Nội dung chữ chạy, slide, kịch bản teleprompter, cấu hình màu sắc/font, ảnh nền bạn chọn, lịch sử và cấu hình đã lưu — tất cả được lưu trong bộ nhớ cục bộ của thiết bị (AsyncStorage). Chúng tôi <strong>không</strong> gửi những dữ liệu này lên bất kỳ máy chủ nào và không thể truy cập chúng.</p>
+    <h1 data-i18n="h1">Chính sách quyền riêng tư</h1>
+    <p class="updated" data-i18n="updated">Áp dụng cho ứng dụng <strong>Text Scroller</strong> (Android/iOS) · Cập nhật lần cuối: 18/08/2026</p>
 
-    <h2>2. Quảng cáo (Google AdMob)</h2>
-    <p>Ứng dụng sử dụng Google AdMob để hiển thị quảng cáo (bao gồm quảng cáo có thưởng để đổi lượt dùng). AdMob có thể thu thập định danh quảng cáo (Advertising ID), thông tin thiết bị và dữ liệu sử dụng để hiển thị và đo lường hiệu quả quảng cáo, có thể bao gồm quảng cáo theo sở thích cá nhân hóa tùy theo cài đặt của bạn. Dữ liệu này được xử lý theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a> và <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">chính sách dữ liệu người dùng của AdMob</a>. Trên các thiết bị có hỗ trợ, ứng dụng tuân thủ khung minh bạch theo dõi ứng dụng (App Tracking Transparency trên iOS) hoặc yêu cầu sự đồng ý về quảng cáo phù hợp với quy định GDPR/UMP nếu có.</p>
+    <div class="card">
+      <p data-i18n="summary"><strong>Tóm tắt:</strong> Text Scroller không yêu cầu đăng ký tài khoản và không thu thập nội dung bạn tạo (văn bản, ảnh nền, cấu hình) — toàn bộ được lưu <strong>cục bộ trên thiết bị</strong>. Ứng dụng có hiển thị quảng cáo (AdMob) và một tính năng gửi phản hồi tùy chọn, được mô tả chi tiết bên dưới.</p>
+    </div>
 
-    <h2>3. Gửi phản hồi / báo lỗi (tùy chọn)</h2>
-    <p>Nếu bạn chủ động dùng tính năng "Gửi phản hồi" trong app, nội dung bạn nhập sẽ được gửi tới một kênh Discord riêng của nhà phát triển để tiếp nhận và xử lý. Chúng tôi chỉ dùng thông tin này để cải thiện ứng dụng và không chia sẻ cho bên thứ ba nào khác.</p>
+    <h2 data-i18n="s1.h2">1. Dữ liệu do bạn tạo trong app</h2>
+    <p data-i18n="s1.p">Nội dung chữ chạy, slide, kịch bản teleprompter, cấu hình màu sắc/font, ảnh nền bạn chọn, lịch sử và cấu hình đã lưu — tất cả được lưu trong bộ nhớ cục bộ của thiết bị (AsyncStorage). Chúng tôi <strong>không</strong> gửi những dữ liệu này lên bất kỳ máy chủ nào và không thể truy cập chúng.</p>
 
-    <h2>4. Quyền truy cập thiết bị</h2>
-    <p>Ứng dụng có thể yêu cầu quyền truy cập thư viện ảnh khi bạn chọn ảnh nền — ảnh được lưu và sử dụng hoàn toàn cục bộ trên thiết bị, không được tải lên máy chủ.</p>
+    <h2 data-i18n="s2.h2">2. Quảng cáo (Google AdMob)</h2>
+    <p data-i18n="s2.p">Ứng dụng sử dụng Google AdMob để hiển thị quảng cáo (bao gồm quảng cáo có thưởng để đổi lượt dùng). AdMob có thể thu thập định danh quảng cáo (Advertising ID), thông tin thiết bị và dữ liệu sử dụng để hiển thị và đo lường hiệu quả quảng cáo, có thể bao gồm quảng cáo theo sở thích cá nhân hóa tùy theo cài đặt của bạn. Dữ liệu này được xử lý theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a> và <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">chính sách dữ liệu người dùng của AdMob</a>. Trên các thiết bị có hỗ trợ, ứng dụng tuân thủ khung minh bạch theo dõi ứng dụng (App Tracking Transparency trên iOS) hoặc yêu cầu sự đồng ý về quảng cáo phù hợp với quy định GDPR/UMP nếu có.</p>
 
-    <h2>5. Trẻ em</h2>
-    <p>Ứng dụng không hướng đến trẻ em dưới 13 tuổi và không cố ý thu thập thông tin cá nhân từ trẻ em.</p>
+    <h2 data-i18n="s3.h2">3. Gửi phản hồi / báo lỗi (tùy chọn)</h2>
+    <p data-i18n="s3.p">Nếu bạn chủ động dùng tính năng "Gửi phản hồi" trong app, nội dung bạn nhập sẽ được gửi tới một kênh Discord riêng của nhà phát triển để tiếp nhận và xử lý. Chúng tôi chỉ dùng thông tin này để cải thiện ứng dụng và không chia sẻ cho bên thứ ba nào khác.</p>
 
-    <h2>6. Thay đổi chính sách</h2>
-    <p>Chính sách này có thể được cập nhật theo thời gian. Phiên bản mới nhất luôn được đăng tại trang này.</p>
+    <h2 data-i18n="s4.h2">4. Quyền truy cập thiết bị</h2>
+    <p data-i18n="s4.p">Ứng dụng có thể yêu cầu quyền truy cập thư viện ảnh khi bạn chọn ảnh nền — ảnh được lưu và sử dụng hoàn toàn cục bộ trên thiết bị, không được tải lên máy chủ.</p>
 
-    <h2>7. Liên hệ</h2>
-    <p>Nếu có câu hỏi về quyền riêng tư, vui lòng liên hệ: <a href="mailto:vanlinh.58th1@gmail.com">vanlinh.58th1@gmail.com</a></p>
+    <h2 data-i18n="s5.h2">5. Trẻ em</h2>
+    <p data-i18n="s5.p">Ứng dụng không hướng đến trẻ em dưới 13 tuổi và không cố ý thu thập thông tin cá nhân từ trẻ em.</p>
+
+    <h2 data-i18n="s6.h2">6. Thay đổi chính sách</h2>
+    <p data-i18n="s6.p">Chính sách này có thể được cập nhật theo thời gian. Phiên bản mới nhất luôn được đăng tại trang này.</p>
+
+    <h2 data-i18n="s7.h2">7. Liên hệ</h2>
+    <p data-i18n="s7.p">Nếu có câu hỏi về quyền riêng tư, vui lòng liên hệ: <a href="mailto:vanlinh.58th1@gmail.com">vanlinh.58th1@gmail.com</a></p>
   </div>
+
+  <script>
+  (function () {
+    var root = document.documentElement;
+    var THEME_KEY = 'ts-theme';
+    var LANG_KEY = 'ts-lang';
+
+    function systemPrefersLight() {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    }
+    function effectiveTheme() {
+      var stored = localStorage.getItem(THEME_KEY);
+      if (stored === 'light' || stored === 'dark') return stored;
+      return systemPrefersLight() ? 'light' : 'dark';
+    }
+    function paintThemeButton() {
+      var btn = document.getElementById('themeToggle');
+      if (btn) btn.textContent = effectiveTheme() === 'dark' ? '☀️' : '🌙';
+    }
+    function syncThemeAttr() {
+      var stored = localStorage.getItem(THEME_KEY);
+      if (stored === 'light' || stored === 'dark') {
+        root.setAttribute('data-theme', stored);
+      } else {
+        root.removeAttribute('data-theme');
+      }
+      paintThemeButton();
+    }
+    syncThemeAttr();
+    var themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        localStorage.setItem(THEME_KEY, effectiveTheme() === 'dark' ? 'light' : 'dark');
+        syncThemeAttr();
+      });
+    }
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () {
+        if (!localStorage.getItem(THEME_KEY)) paintThemeButton();
+      });
+    }
+
+    var I18N = {
+      en: {
+        "back": "← Back to home",
+        "h1": "Privacy Policy",
+        "updated": "Applies to the <strong>Text Scroller</strong> app (Android/iOS) · Last updated: Aug 18, 2026",
+        "summary": "<strong>Summary:</strong> Text Scroller doesn't require an account and doesn't collect the content you create (text, background images, configs) — everything is stored <strong>locally on your device</strong>. The app shows ads (AdMob) and has an optional feedback feature, both described in detail below.",
+        "s1.h2": "1. Data you create in the app",
+        "s1.p": "Your scrolling text, slides, teleprompter scripts, color/font settings, chosen background images, history, and saved configs are all stored in the device's local storage (AsyncStorage). We <strong>do not</strong> send this data to any server and cannot access it.",
+        "s2.h2": "2. Advertising (Google AdMob)",
+        "s2.p": "The app uses Google AdMob to show ads (including rewarded ads exchanged for extra play credits). AdMob may collect the Advertising ID, device information, and usage data to display and measure ad performance, which may include personalized ads depending on your settings. This data is processed under <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google's Privacy Policy</a> and the <a href=\"https://support.google.com/admob/answer/6128543\" target=\"_blank\" rel=\"noopener\">AdMob user data policy</a>. On supported devices, the app complies with App Tracking Transparency (iOS) or requests ad consent under GDPR/UMP where applicable.",
+        "s3.h2": "3. Feedback / bug reports (optional)",
+        "s3.p": "If you choose to use the \"Send Feedback\" feature in the app, what you enter is sent to a private Discord channel belonging to the developer for review. We only use this information to improve the app and never share it with any other third party.",
+        "s4.h2": "4. Device permissions",
+        "s4.p": "The app may request photo library access when you pick a background image — the image is stored and used entirely locally on your device and is never uploaded to a server.",
+        "s5.h2": "5. Children",
+        "s5.p": "The app is not directed at children under 13 and does not knowingly collect personal information from children.",
+        "s6.h2": "6. Changes to this policy",
+        "s6.p": "This policy may be updated from time to time. The latest version is always posted on this page.",
+        "s7.h2": "7. Contact",
+        "s7.p": "If you have questions about privacy, please contact: <a href=\"mailto:vanlinh.58th1@gmail.com\">vanlinh.58th1@gmail.com</a>"
+      },
+      zh: {
+        "back": "← 返回首页",
+        "h1": "隐私政策",
+        "updated": "适用于 <strong>Text Scroller</strong> 应用（Android/iOS）· 最后更新：2026 年 8 月 18 日",
+        "summary": "<strong>摘要：</strong>Text Scroller 无需注册账号，也不会收集你创建的内容（文字、背景图片、配置）—— 所有内容均<strong>保存在本地设备</strong>。应用会展示广告（AdMob），并提供一个可选的反馈功能，详情见下文。",
+        "s1.h2": "1. 你在应用中创建的数据",
+        "s1.p": "跑马灯文字、幻灯片、提词器脚本、颜色/字体设置、你选择的背景图片、历史记录以及已保存的配置，全部存储在设备本地存储（AsyncStorage）中。我们<strong>不会</strong>将这些数据上传到任何服务器，也无法访问它们。",
+        "s2.h2": "2. 广告（Google AdMob）",
+        "s2.p": "应用使用 Google AdMob 展示广告（包括用于换取额外播放次数的激励广告）。AdMob 可能会收集广告标识符（Advertising ID）、设备信息和使用数据，用于展示和衡量广告效果，根据你的设置，可能包括个性化广告。这些数据依据 <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google 隐私政策</a> 和 <a href=\"https://support.google.com/admob/answer/6128543\" target=\"_blank\" rel=\"noopener\">AdMob 用户数据政策</a> 进行处理。在支持的设备上，应用会遵循 App 跟踪透明度规范（iOS），或在适用地区根据 GDPR/UMP 请求广告同意。",
+        "s3.h2": "3. 反馈/报告问题（可选）",
+        "s3.p": "如果你主动使用应用内的\"发送反馈\"功能，你输入的内容会发送到开发者的私人 Discord 频道以供处理。我们仅将这些信息用于改进应用，不会与任何其他第三方共享。",
+        "s4.h2": "4. 设备权限",
+        "s4.p": "当你选择背景图片时，应用可能会请求访问相册的权限 —— 图片完全保存并使用在本机设备上，不会上传到任何服务器。",
+        "s5.h2": "5. 儿童隐私",
+        "s5.p": "本应用不面向 13 岁以下儿童，也不会故意收集儿童的个人信息。",
+        "s6.h2": "6. 政策变更",
+        "s6.p": "本政策可能会不时更新，最新版本将始终发布在本页面。",
+        "s7.h2": "7. 联系我们",
+        "s7.p": "如对隐私政策有任何疑问，请联系：<a href=\"mailto:vanlinh.58th1@gmail.com\">vanlinh.58th1@gmail.com</a>"
+      }
+    };
+
+    var viMap = {};
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      viMap[el.getAttribute('data-i18n')] = el.innerHTML;
+    });
+    I18N.vi = viMap;
+
+    var TITLE = {
+      vi: document.title,
+      en: 'Privacy Policy — Text Scroller',
+      zh: '隐私政策 — Text Scroller'
+    };
+    var HTML_LANG = { vi: 'vi', en: 'en', zh: 'zh' };
+
+    function detectLang() {
+      var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      if (nav.indexOf('vi') === 0) return 'vi';
+      if (nav.indexOf('zh') === 0) return 'zh';
+      return 'en';
+    }
+
+    function applyLang(lang) {
+      if (!I18N[lang]) lang = 'en';
+      var dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (dict[key] != null) el.innerHTML = dict[key];
+      });
+      document.title = TITLE[lang] || TITLE.en;
+      root.setAttribute('lang', HTML_LANG[lang] || 'en');
+      document.querySelectorAll('.langbtn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      localStorage.setItem(LANG_KEY, lang);
+    }
+
+    document.querySelectorAll('.langbtn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        applyLang(b.getAttribute('data-lang'));
+      });
+    });
+
+    applyLang(localStorage.getItem(LANG_KEY) || detectLang());
+  })();
+  </script>
 </body>
 </html>
