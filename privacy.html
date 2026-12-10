@@ -114,31 +114,34 @@
     </div>
 
     <h1 data-i18n="h1">Chính sách quyền riêng tư</h1>
-    <p class="updated" data-i18n="updated">Áp dụng cho ứng dụng <strong>Text Scroller</strong> (Android/iOS) · Cập nhật lần cuối: 18/08/2026</p>
+    <p class="updated" data-i18n="updated">Áp dụng cho ứng dụng <strong>Text Scroller</strong> (Android/iOS) · Cập nhật lần cuối: 10/12/2026</p>
 
     <div class="card">
-      <p data-i18n="summary"><strong>Tóm tắt:</strong> Text Scroller không yêu cầu đăng ký tài khoản và không thu thập nội dung bạn tạo (văn bản, ảnh nền, cấu hình) — toàn bộ được lưu <strong>cục bộ trên thiết bị</strong>. Ứng dụng có hiển thị quảng cáo (AdMob) và một tính năng gửi phản hồi tùy chọn, được mô tả chi tiết bên dưới.</p>
+      <p data-i18n="summary"><strong>Tóm tắt:</strong> Text Scroller không yêu cầu đăng ký tài khoản và không thu thập nội dung bạn tạo (văn bản, ảnh nền, cấu hình) — toàn bộ được lưu <strong>cục bộ trên thiết bị</strong>. Ứng dụng không hiển thị quảng cáo, có một tính năng gửi phản hồi tùy chọn và gửi số lượt dùng từng chế độ một cách ẩn danh — tất cả được mô tả chi tiết bên dưới.</p>
     </div>
 
     <h2 data-i18n="s1.h2">1. Dữ liệu do bạn tạo trong app</h2>
     <p data-i18n="s1.p">Nội dung chữ chạy, slide, kịch bản teleprompter, cấu hình màu sắc/font, ảnh nền bạn chọn, lịch sử và cấu hình đã lưu — tất cả được lưu trong bộ nhớ cục bộ của thiết bị (AsyncStorage). Chúng tôi <strong>không</strong> gửi những dữ liệu này lên bất kỳ máy chủ nào và không thể truy cập chúng.</p>
 
-    <h2 data-i18n="s2.h2">2. Quảng cáo (Google AdMob)</h2>
-    <p data-i18n="s2.p">Ứng dụng sử dụng Google AdMob để hiển thị quảng cáo (bao gồm quảng cáo có thưởng để đổi lượt dùng). AdMob có thể thu thập định danh quảng cáo (Advertising ID), thông tin thiết bị và dữ liệu sử dụng để hiển thị và đo lường hiệu quả quảng cáo, có thể bao gồm quảng cáo theo sở thích cá nhân hóa tùy theo cài đặt của bạn. Dữ liệu này được xử lý theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Chính sách quyền riêng tư của Google</a> và <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">chính sách dữ liệu người dùng của AdMob</a>. Trên các thiết bị có hỗ trợ, ứng dụng tuân thủ khung minh bạch theo dõi ứng dụng (App Tracking Transparency trên iOS) hoặc yêu cầu sự đồng ý về quảng cáo phù hợp với quy định GDPR/UMP nếu có.</p>
+    <h2 data-i18n="usage.h2">2. Thống kê lượt sử dụng ẩn danh</h2>
+    <p data-i18n="usage.p">Để biết chế độ hiển thị nào (chữ chạy, trình chiếu hay teleprompter) được dùng nhiều nhất, mỗi lần bạn bắt đầu phát toàn màn hình, ứng dụng cộng 1 vào bộ đếm của chế độ đó và gửi lên máy chủ của chúng tôi (chạy trên Cloudflare). Chỉ các giá trị sau được gửi: ngày, chế độ, nền tảng (Android hoặc iOS), phiên bản ứng dụng và số lượt. Ứng dụng <strong>không</strong> gửi văn bản hay nội dung bạn tạo, không gửi mã định danh thiết bị hay mã quảng cáo, không gửi thông tin tài khoản; số liệu chỉ được lưu dưới dạng tổng theo ngày, không thể liên kết với bạn hay thiết bị của bạn. Như mọi kết nối mạng, máy chủ nhìn thấy địa chỉ IP của bạn, chỉ dùng tạm thời để chống lạm dụng và không lưu lại. Khi không có mạng, số lượt được giữ trên thiết bị và gửi sau. Dữ liệu này chỉ dùng để cải thiện ứng dụng, không bao giờ được bán hay chia sẻ.</p>
 
-    <h2 data-i18n="s3.h2">3. Gửi phản hồi / báo lỗi (tùy chọn)</h2>
+    <h2 data-i18n="s2.h2">3. Quảng cáo</h2>
+    <p data-i18n="s2.p">Phiên bản hiện tại của ứng dụng <strong>không hiển thị quảng cáo</strong> và không kích hoạt bất kỳ dịch vụ quảng cáo nào, nên không thu thập định danh quảng cáo (Advertising ID). Nếu sau này chúng tôi thêm quảng cáo, chính sách này sẽ được cập nhật trước khi phiên bản đó được phát hành.</p>
+
+    <h2 data-i18n="s3.h2">4. Gửi phản hồi / báo lỗi (tùy chọn)</h2>
     <p data-i18n="s3.p">Nếu bạn chủ động dùng tính năng "Gửi phản hồi" trong app, nội dung bạn nhập sẽ được gửi tới một kênh Discord riêng của nhà phát triển để tiếp nhận và xử lý. Chúng tôi chỉ dùng thông tin này để cải thiện ứng dụng và không chia sẻ cho bên thứ ba nào khác.</p>
 
-    <h2 data-i18n="s4.h2">4. Quyền truy cập thiết bị</h2>
+    <h2 data-i18n="s4.h2">5. Quyền truy cập thiết bị</h2>
     <p data-i18n="s4.p">Ứng dụng có thể yêu cầu quyền truy cập thư viện ảnh khi bạn chọn ảnh nền — ảnh được lưu và sử dụng hoàn toàn cục bộ trên thiết bị, không được tải lên máy chủ.</p>
 
-    <h2 data-i18n="s5.h2">5. Trẻ em</h2>
+    <h2 data-i18n="s5.h2">6. Trẻ em</h2>
     <p data-i18n="s5.p">Ứng dụng không hướng đến trẻ em dưới 13 tuổi và không cố ý thu thập thông tin cá nhân từ trẻ em.</p>
 
-    <h2 data-i18n="s6.h2">6. Thay đổi chính sách</h2>
+    <h2 data-i18n="s6.h2">7. Thay đổi chính sách</h2>
     <p data-i18n="s6.p">Chính sách này có thể được cập nhật theo thời gian. Phiên bản mới nhất luôn được đăng tại trang này.</p>
 
-    <h2 data-i18n="s7.h2">7. Liên hệ</h2>
+    <h2 data-i18n="s7.h2">8. Liên hệ</h2>
     <p data-i18n="s7.p">Nếu có câu hỏi về quyền riêng tư, vui lòng liên hệ: <a href="mailto:vanlinh.58th1@gmail.com">vanlinh.58th1@gmail.com</a></p>
   </div>
 
@@ -187,41 +190,45 @@
       en: {
         "back": "← Back to home",
         "h1": "Privacy Policy",
-        "updated": "Applies to the <strong>Text Scroller</strong> app (Android/iOS) · Last updated: Aug 18, 2026",
-        "summary": "<strong>Summary:</strong> Text Scroller doesn't require an account and doesn't collect the content you create (text, background images, configs) — everything is stored <strong>locally on your device</strong>. The app shows ads (AdMob) and has an optional feedback feature, both described in detail below.",
+        "updated": "Applies to the <strong>Text Scroller</strong> app (Android/iOS) · Last updated: Dec 10, 2026",
+        "summary": "<strong>Summary:</strong> Text Scroller doesn't require an account and doesn't collect the content you create (text, background images, configs) — everything is stored <strong>locally on your device</strong>. The app shows no ads, has an optional feedback feature, and sends anonymous per-mode usage counts — all described in detail below.",
         "s1.h2": "1. Data you create in the app",
         "s1.p": "Your scrolling text, slides, teleprompter scripts, color/font settings, chosen background images, history, and saved configs are all stored in the device's local storage (AsyncStorage). We <strong>do not</strong> send this data to any server and cannot access it.",
-        "s2.h2": "2. Advertising (Google AdMob)",
-        "s2.p": "The app uses Google AdMob to show ads (including rewarded ads exchanged for extra play credits). AdMob may collect the Advertising ID, device information, and usage data to display and measure ad performance, which may include personalized ads depending on your settings. This data is processed under <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google's Privacy Policy</a> and the <a href=\"https://support.google.com/admob/answer/6128543\" target=\"_blank\" rel=\"noopener\">AdMob user data policy</a>. On supported devices, the app complies with App Tracking Transparency (iOS) or requests ad consent under GDPR/UMP where applicable.",
-        "s3.h2": "3. Feedback / bug reports (optional)",
+        "usage.h2": "2. Anonymous usage counts",
+        "usage.p": "To learn which display mode (scroller, slideshow or teleprompter) is used most, each time you start the full-screen display the app adds one to a counter for that mode and sends it to our server (hosted on Cloudflare). Only these values are sent: the date, the mode, your platform (Android or iOS), the app version and the number of plays. No text or other content you create, no device or advertising identifier and no account information is sent, and the counts are stored as daily totals that cannot be linked to you or your device. Like any network request, it reveals your IP address to the server, which uses it only briefly to limit abuse and does not store it. If you are offline, the counts wait on your device and are sent later. They are used only to improve the app and are never sold or shared.",
+        "s2.h2": "3. Advertising",
+        "s2.p": "The current version of the app <strong>does not show ads</strong> and does not activate any advertising service, so no advertising identifier (Advertising ID) is collected. If we add ads in the future, this policy will be updated before that version is released.",
+        "s3.h2": "4. Feedback / bug reports (optional)",
         "s3.p": "If you choose to use the \"Send Feedback\" feature in the app, what you enter is sent to a private Discord channel belonging to the developer for review. We only use this information to improve the app and never share it with any other third party.",
-        "s4.h2": "4. Device permissions",
+        "s4.h2": "5. Device permissions",
         "s4.p": "The app may request photo library access when you pick a background image — the image is stored and used entirely locally on your device and is never uploaded to a server.",
-        "s5.h2": "5. Children",
+        "s5.h2": "6. Children",
         "s5.p": "The app is not directed at children under 13 and does not knowingly collect personal information from children.",
-        "s6.h2": "6. Changes to this policy",
+        "s6.h2": "7. Changes to this policy",
         "s6.p": "This policy may be updated from time to time. The latest version is always posted on this page.",
-        "s7.h2": "7. Contact",
+        "s7.h2": "8. Contact",
         "s7.p": "If you have questions about privacy, please contact: <a href=\"mailto:vanlinh.58th1@gmail.com\">vanlinh.58th1@gmail.com</a>"
       },
       zh: {
         "back": "← 返回首页",
         "h1": "隐私政策",
-        "updated": "适用于 <strong>Text Scroller</strong> 应用（Android/iOS）· 最后更新：2026 年 8 月 18 日",
-        "summary": "<strong>摘要：</strong>Text Scroller 无需注册账号，也不会收集你创建的内容（文字、背景图片、配置）—— 所有内容均<strong>保存在本地设备</strong>。应用会展示广告（AdMob），并提供一个可选的反馈功能，详情见下文。",
+        "updated": "适用于 <strong>Text Scroller</strong> 应用（Android/iOS）· 最后更新：2026 年 12 月 10 日",
+        "summary": "<strong>摘要：</strong>Text Scroller 无需注册账号，也不会收集你创建的内容（文字、背景图片、配置）—— 所有内容均<strong>保存在本地设备</strong>。应用不展示广告，提供一个可选的反馈功能，并会匿名发送各模式的使用次数，详情见下文。",
         "s1.h2": "1. 你在应用中创建的数据",
         "s1.p": "跑马灯文字、幻灯片、提词器脚本、颜色/字体设置、你选择的背景图片、历史记录以及已保存的配置，全部存储在设备本地存储（AsyncStorage）中。我们<strong>不会</strong>将这些数据上传到任何服务器，也无法访问它们。",
-        "s2.h2": "2. 广告（Google AdMob）",
-        "s2.p": "应用使用 Google AdMob 展示广告（包括用于换取额外播放次数的激励广告）。AdMob 可能会收集广告标识符（Advertising ID）、设备信息和使用数据，用于展示和衡量广告效果，根据你的设置，可能包括个性化广告。这些数据依据 <a href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener\">Google 隐私政策</a> 和 <a href=\"https://support.google.com/admob/answer/6128543\" target=\"_blank\" rel=\"noopener\">AdMob 用户数据政策</a> 进行处理。在支持的设备上，应用会遵循 App 跟踪透明度规范（iOS），或在适用地区根据 GDPR/UMP 请求广告同意。",
-        "s3.h2": "3. 反馈/报告问题（可选）",
+        "usage.h2": "2. 匿名使用统计",
+        "usage.p": "为了解哪种显示模式（跑马灯、幻灯片或提词器）最常被使用，每次你开始全屏播放时，应用会为该模式的计数加 1，并发送到我们的服务器（托管于 Cloudflare）。仅发送以下数据：日期、模式、平台（Android 或 iOS）、应用版本和播放次数。应用<strong>不会</strong>发送你输入的文字或创建的任何内容，不发送设备标识符或广告标识符，也不发送账户信息；数据仅以每日汇总的形式保存，无法与你或你的设备关联。与任何网络请求一样，服务器会看到你的 IP 地址，但仅短暂用于防止滥用，不会保存。离线时，计数会保留在设备上，稍后再发送。这些数据仅用于改进应用，绝不出售或共享。",
+        "s2.h2": "3. 广告",
+        "s2.p": "当前版本的应用<strong>不展示广告</strong>，也未启用任何广告服务，因此不会收集广告标识符（Advertising ID）。如果将来加入广告，我们会在该版本发布前更新本政策。",
+        "s3.h2": "4. 反馈/报告问题（可选）",
         "s3.p": "如果你主动使用应用内的\"发送反馈\"功能，你输入的内容会发送到开发者的私人 Discord 频道以供处理。我们仅将这些信息用于改进应用，不会与任何其他第三方共享。",
-        "s4.h2": "4. 设备权限",
+        "s4.h2": "5. 设备权限",
         "s4.p": "当你选择背景图片时，应用可能会请求访问相册的权限 —— 图片完全保存并使用在本机设备上，不会上传到任何服务器。",
-        "s5.h2": "5. 儿童隐私",
+        "s5.h2": "6. 儿童隐私",
         "s5.p": "本应用不面向 13 岁以下儿童，也不会故意收集儿童的个人信息。",
-        "s6.h2": "6. 政策变更",
+        "s6.h2": "7. 政策变更",
         "s6.p": "本政策可能会不时更新，最新版本将始终发布在本页面。",
-        "s7.h2": "7. 联系我们",
+        "s7.h2": "8. 联系我们",
         "s7.p": "如对隐私政策有任何疑问，请联系：<a href=\"mailto:vanlinh.58th1@gmail.com\">vanlinh.58th1@gmail.com</a>"
       }
     };
